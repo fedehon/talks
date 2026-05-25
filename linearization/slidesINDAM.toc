@@ -1,0 +1,5 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Introduction}{2}{0}{1}
+\beamer@sectionintoc {2}{Linearizing $ \lambda $-Terms}{12}{0}{2}
+\beamer@sectionintoc {3}{Structural Resource Calculus}{17}{0}{3}
+\beamer@sectionintoc {4}{Applications}{30}{0}{4}

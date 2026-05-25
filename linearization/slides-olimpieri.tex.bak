@@ -1,0 +1,870 @@
+\documentclass[aspectratio=169, dvipsnames,table,xcdraw]{beamer}
+
+\usepackage{beamerthemeshadow}
+\setbeamercovered{transparent}
+\usepackage{xcolor}
+\usepackage[english]{babel}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usetheme{Dresden}
+\usepackage{caption}
+\usepackage{subcaption}
+
+
+\usepackage{changepage}
+\usepackage{enumitem}
+\usepackage{forest}
+\usepackage[autoplay, loop]{animate}
+\makeatletter
+
+\setbeamertemplate{footline}{%
+\hfill            \insertframenumber{} / \inserttotalframenumber\hspace*{1ex}
+    }
+
+\makeatother
+\definecolor{blue}{RGB}{51,131,255}
+\definecolor{light-gray}{gray}{0.95}
+
+\setbeamercolor{alerted text}{fg=black}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{block body}{bg=normal text.bg!10! light-gray}
+\setbeamercolor{block title alerted}{use={normal text,alerted text},fg=alerted text.fg!75!normal text.fg,bg=normal text.bg!75!black}
+\setbeamercolor{block title}{bg=MidnightBlue}
+
+\setbeamercolor{fine separation line}{}
+\setbeamercolor{frametitle}{bg=MidnightBlue!90, fg=brown}
+\setbeamercolor{item projected}{fg=black}
+\setbeamercolor{separation line}{}
+\setbeamercolor{sidebar}{bg=red}
+\setbeamercolor{sidebar}{parent=palette primary}
+\setbeamercolor{structure}{bg=black, fg=MidnightBlue}
+\setbeamercolor{subsection in sidebar}{fg=brown}
+\setbeamercolor{subsection in sidebar shaded}{fg=grey}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{titlelike}{fg=white}
+\setbeamercolor{emph}{fg=BrickRed}
+\renewcommand<>{\emph}[1]{%
+  {\usebeamercolor[fg]{emph}\only#2{\itshape}#1}%
+}
+
+
+%\setbeamercolor{background canvas}{bg=black}
+%\setbeamercolor{normal text}{fg=white}
+
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamercolor{frametitle}{fg=white}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle}{  \begin{beamercolorbox}[sep=0.1cm,ht=1.7em,wd=\paperwidth]{frametitle}
+\insertframetitle 
+
+         \end{beamercolorbox}
+}
+
+
+
+\usepackage[utf8]{inputenc} 
+\usepackage{mathtools}
+\usepackage{amsmath}
+% inference trees
+\usepackage{ebproof}
+\usepackage[autostyle]{csquotes}
+%\usepackage{colortbl}
+% better bibliography
+\usepackage[doi=false]{biblatex}
+\addbibresource{thesis.bib}
+\newcommand*{\citehere}[1]{{\footnotesize\fullcite{#1}}}
+
+% fonts & symbols
+\usepackage[T1]{fontenc} 
+\usepackage{lmodern} 
+\usepackage{amssymb} 
+\usepackage{stmaryrd} 
+\usepackage{cmll}
+% tikz
+\usepackage{graphicx}
+\usepackage{tikz-cd}
+\usepackage{tkz-graph}
+\usetikzlibrary{matrix,arrows,decorations.markings,decorations.pathmorphing,shapes.callouts, shapes.geometric}
+\tikzset{
+  onslide/.code args={#1}{%
+    \alt<#1>{}{\pgfkeysalso{transparent}}%
+  },
+  only/.code args={<#1>#2}{%
+    \only<#1>{\pgfkeysalso{#2}}%
+  },
+  alt/.code args={<#1>#2#3}{%
+    \only<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}%
+  },
+  temporal/.code args={<#1>#2#3#4}{%
+    \temporal<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}{\pgfkeysalso{#4}}%
+  },
+}
+
+% theorems
+\usepackage{amsthm}
+\newtheorem{thm}{Theorem}[subsection]
+
+
+% todonotes
+\usepackage[textsize=footnotesize]{todonotes}
+\newcommand\LV[1]{\todo[fancyline,color=yellow!20!white]{L: #1}}
+\newcommand\FO[1]{\todo[fancyline,color=cyan!25!white]{F: #1}}
+\newcommand\tikzmark[1]{%
+  \tikz[remember picture,overlay]\node (#1) {};%
+}
+
+\DeclareSymbolFont{extraup}{U}{zavm}{m}{n}
+\DeclareMathSymbol{\varheart}{\mathalpha}{extraup}{86}
+
+\newcommand\Connect[3][]{%
+\tikz[remember picture,overlay]
+  \draw[->,red,>=latex,#1] (#2.north east) -- ( $ (#3.north west) + (-20pt,0) $ );%
+}
+
+\def\leftset{(0,0) circle(1.5cm)}
+\def\rightset{(0:2.5cm) circle(1.5cm)}
+\def\belset{(-2:1) circle(1.5cm)}
+
+%
+% paper-specific notations
+%
+\tikzstyle{b} = [rectangle, draw, fill=blue!20, node distance=2cm, text width=10em, text centered, rounded corners, minimum height=2em, thick]
+
+\newcommand*{\toes}{\rightsquigarrow}
+\definecolor{lightgreen}{rgb}{0.88, 1.0, 0.88}
+\definecolor{lightred}{rgb}{1.0, 0.88, 0.88}
+
+
+\definecolor{emacsbg}{rgb}{0,0,0}
+\definecolor{emacsfg}{rgb}{0.9,0.9,0.9}
+\definecolor{emacsstring}{rgb}{1,0.43,0}
+\definecolor{emacscomment}{rgb}{0.5,0.5,0.5}
+\definecolor{emacskeyword}{rgb}{0.68,0.26,1}
+\definecolor{emacstype}{rgb}{0.34,0.7,1}
+
+% Compact listings style
+\lstdefinestyle{emacscompact}{
+    basicstyle=\small\ttfamily\color{emacsfg},
+    backgroundcolor=\color{emacsbg},
+    keywordstyle=\color{emacskeyword},
+    commentstyle=\color{emacscomment},
+    stringstyle=\color{emacsstring},
+    showstringspaces=false,
+    tabsize=2,
+    breaklines=true,
+    frame=none
+}
+
+\lstdefinelanguage{JavaScript}{
+  keywords={function, return, if, throw, else},
+  morecomment=[l]{//},
+  stringstyle=\color{emacsstring}
+}
+
+\lstdefinelanguage{TypeScript}{
+  keywords={function, return, if, throw, else},
+  morecomment=[l]{//},
+  ndkeywords={number},
+  ndkeywordstyle=\color{emacstype},
+  stringstyle=\color{emacsstring}
+}
+
+
+\AtBeginSubsection[]{
+  \frame<beamer>{ 
+    \frametitle{Outline}   
+
+\tableofcontents[currentsection,currentsubsection,sectionstyle=show/hide,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/show/shaded/shaded]}
+}
+
+
+\input{macro}
+
+
+\title{ Linearization \textit{via} Rewriting}
+\author{Federico Olimpieri\\ Aix-Marseille Université}
+
+\date{Roma,  13/05/2025}
+
+
+
+\begin{document}
+
+\frame{
+  \titlepage}
+
+\AtBeginSection[]
+{
+ \begin{frame} \frametitle{Summary}
+   \tableofcontents[currentsection]\end{frame}
+ }
+  \section{Introduction}
+  
+   \begin{frame} 
+\frametitle{A Tale of Two Cities}
+
+
+\begin{columns}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Qualitative approximation, colframe=green!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+
+\begin{tcolorbox}[title=Question]
+What is computed? 
+\end{tcolorbox}
+\begin{center}
+
+\vspace{0.2cm}
+
+\begin{tcolorbox}
+\textbf{Information approximation} 
+\\(Scott continuity)
+\end{tcolorbox}
+
+
+\includegraphics[height=1cm]{yeno}
+
+
+
+\end{center}  
+ \end{minipage}}
+    \end{column}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Quantitative approximation, colframe=red!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+
+\begin{tcolorbox}[title=Question]
+How many resources are used?\\
+(time, space \dots)
+\end{tcolorbox}
+\begin{center}
+\begin{tcolorbox}
+\textbf{Resource approximation} 
+\\(Taylor expansion)
+
+\end{tcolorbox}
+\includegraphics[height=1.5cm]{meter}
+\end{center}      
+  \end{minipage}}
+    \end{column}
+\end{columns}   
+
+
+\end{frame}   
+
+
+\begin{frame}
+\frametitle{Linear Approximation of $ \lambda$-Terms}
+
+\begin{tcolorbox}[title=Approximation relation]
+\begin{gather*}
+\begin{prooftree}
+ \infer0{ x \lhd x }
+\end{prooftree}
+\qquad \qquad
+\begin{prooftree}
+\hypo{  s \lhd M }
+\infer1{  \la{x } s \lhd \la{x} M }
+\end{prooftree}
+\\[1em]
+\begin{prooftree}
+\hypo{ s \lhd M }\hypo{ \vec{t} \lhd N }
+\infer2{  s \vec{t} \lhd MN         }
+\end{prooftree} 
+\qquad \qquad
+\begin{prooftree}
+\hypo{   t_1 \lhd M  \ \cdots \ t_k \lhd M  }
+\infer1{   \seqdots{t}{1}{k} \lhd M }
+\end{prooftree}
+\end{gather*}
+$  s \lhd M $ iff $ s \in \mathcal{T}(M)  .$
+\end{tcolorbox}
+\vspace{0.3cm} \pause
+\begin{tcolorbox}
+
+We have the \textbf{linear application}:
+\[   s \seqdots{t}{1}{k}       \qquad  \qquad  s : \seqdots{\ty}{1}{k} \multimap b \qquad t_i : \ty_i                                                      \]
+\end{tcolorbox}
+
+\end{frame}
+
+
+
+
+
+\begin{frame}
+\frametitle{Simulating the Evaluation}
+
+\begin{theorem}[Simulation]
+Given $ M \ \rightsquigarrow \ N $, there exists $  p\lhd M$ and $q \lhd N $ s.t. $ p \ \rightsquigarrow \  q $.
+\end{theorem}
+
+
+\[ 
+   \begin{tikzpicture}
+ \begin{scope}
+                                                                     \node (x)  at (1, 1) {};
+
+ \end{scope}
+   
+   \begin{scope}[shift={(4cm, 0cm)}]
+        \shade[top color=blue!40!white,opacity=0.75] 
+        (-1,0) arc (180:0:1cm and 0.5cm) -- (0,-2) -- cycle;
+                   \node  (C) at (0, 0) {$p$  };
+        \draw [thick](-1,0) arc (180:360:1cm and 0.5cm) -- (0,-2) -- cycle;
+        \draw [thick](-1,0) arc (180:0:1cm and 0.5cm);
+           \node  (A) at (0, -2.5) {$M$  };
+           \shade[top color=yellow!40!white,opacity=0.75]
+           (2,0) arc (180:0:1cm and 0.5cm) -- (3,-2) -- cycle;
+        \draw [thick](2,0) arc (180:360:1cm and 0.5cm) -- (3,-2) -- cycle;
+        \draw [thick](2,0) arc (180:0:1cm and 0.5cm);
+                   \node  (D) at (3, 0) {$q$  };
+           \node  (B) at (3, -2.5) {$N$  };
+                              \node  (E) at (6, 0) { };
+                                                            \node  (F) at (6, -3.5) { };
+                                                                          \end{scope} 
+
+          
+           \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[->, thick,>=latex]
+            \draw[estun1] (C)--(D); 
+           \draw[estun1] (A)--(B); 
+                   %   \draw[estun1] (B)--(F);
+    \end{tikzpicture}    \]
+    
+
+
+    
+\end{frame}
+
+
+
+
+\begin{frame}
+\frametitle{ Termination and Quantitative Bounds }
+
+\begin{theorem}[Termination]
+If there exists $ s \in \mathcal{T}(M) $ that is typable, then the  head-reduction of $ M$ terminates.
+\end{theorem}
+
+\vspace*{0.4cm}
+\pause
+
+Let $  \mathsf{ev} (M)$ be the \emph{number} of evaluation step needed by $ M  $ to compute a result.
+
+\vspace{0.4cm}
+
+\pause
+
+\begin{theorem}[ De Carvalho 2007 ]
+The following statements hold.
+\begin{itemize}
+\item If $ s \in \mathcal{T}(M) $ and it is typable, then $   \mathsf{ev}(M ) \leq  \mathsf{size}(s)  . $
+\item There exists $ s \in \mathcal{T}(M) $ that is typable and $ \mathsf{ev}(M) = \mathsf{size}(s)  .$
+\end{itemize}
+\end{theorem}
+
+
+\end{frame}
+     
+
+
+\begin{frame}
+\frametitle{Computing Linearizations}
+\begin{tcolorbox}[title=Question]
+How do we \emph{compute} well-behaved approximations?
+\end{tcolorbox}
+\vspace{0.1cm}
+ \begin{overprint} 
+    \onslide<1> 
+\begin{tcolorbox}[title=First answer (Ehrhard 2012), height=49mm]
+\[\noindent\begin{tikzpicture}[overlay,xshift=20pt]
+\node (A) at (-1,-0.5) {Orhogonality};
+\node (B) at (-5,-0.5) {\includegraphics[height=2.5cm]{carbo}};
+\node (C) at (3, -0.5) {\includegraphics[height=2.5cm]{carboquant}};
+\node (D) at (-1.8,1.3) {};
+\node (E) at (-0.2,1.3) {};
+\node (cl1) at (-3.5, 2.5) {};
+\node (cl2) at (1.5, 2.5) {};
+
+
+ \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[purple, ->, thick,>=latex]
+  \tikzstyle{estun2}=[green, ->, thick,>=latex]
+            \draw[estun1] (B)--(A);
+                        \draw[estun1] (A)--(C); 
+; 
+
+\end{tikzpicture}\]
+
+\vspace{1.7cm}
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item  Powerful categorical approach. 
+\item  Implicit and not effective.
+\end{itemize}
+
+
+
+
+\end{tcolorbox}
+    \onslide<2> 
+\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black, title=Our answer (\text{Dal Lago and O.} 2025), height=52mm]
+\[\noindent\begin{tikzpicture}[overlay,xshift=20pt]
+\node (A) at (-1,-0.5) {structural reduction};
+\node (B) at (-5,-0.5) {\includegraphics[height=2.5cm]{carbo}};
+\node (C) at (3, -0.5) {\includegraphics[height=2.5cm]{carboquant}};
+\node (D) at (-1.8,1.3) {};
+\node (E) at (-0.2,1.3) {};
+\node (cl1) at (-3.5, 2.5) {};
+\node (cl2) at (1.5, 2.5) {};
+
+
+ \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[purple, ->, thick,>=latex]
+  \tikzstyle{estun2}=[green, ->, thick,>=latex]
+            \draw[estun1] (B)--(A);
+                        \draw[estun1] (A)--(C); 
+; 
+
+\end{tikzpicture}\]
+
+\vspace{1.7cm}
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item effective translation (\textbf{algorithm} given by \textbf{rewriting}).
+\item Explicit presentation of a 2-categorical construction.
+\item Embedding of qualitative tye system.
+\end{itemize}
+\end{tcolorbox}
+
+\end{overprint}
+
+\end{frame}
+  
+  \section{Linearizing $ \lambda$-Terms}
+  
+  
+  
+
+\begin{frame}
+\frametitle{ Running Example }
+Conisder 
+
+\[  M  =  \la{z^{o \Rightarrow o}} z (zx)    \qquad N = \la{w^o} v ww   \]
+
+We can type 
+\[   x : o \vdash M : (o\Rightarrow o ) \Rightarrow o \qquad     v : o \Rightarrow o \Rightarrow o \vdash N : o \Rightarrow o                 \]
+Hence
+\[      x : o, v : o\Rightarrow o \Rightarrow o \vdash MN : o                            \]
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{A Naive Attempt}
+
+We try to linearize $ MN $, working \emph{inductively}. 
+
+Then we get
+\[ \mathsf{lin}(M) =  \la{z^{\seq{\thinspace\seq{o} \multimap o, \seq{o} \multimap o\thinspace}}} \thinspace z  \thinspace \seq{\thinspace z \thinspace \seq{\thinspace x\thinspace}}        \qquad \mathsf{lin}(N) = \la{w^{\seq{\thinspace o,o\thinspace}}} v \thinspace \seq{\thinspace w\thinspace}\thinspace \seq{\thinspace w\thinspace}           \]
+
+with typing:
+\[        x : \seq{o} \thinspace , \thinspace v : \seq{o} \multimap \seq{o} \multimap o \vdash \mathsf{lin}(M) : \seq{ \seq{o} \multimap o, \seq{o} \multimap o  } \multimap o                                              \]
+and
+\[    v : \seq{o} \multimap \seq{o} \multimap o \vdash \mathsf{lin}(N) : \seq{o,o}\multimap o   \]
+
+
+\end{frame}
+
+
+\begin{frame}[fragile]
+\frametitle{ Lack of Communication                }
+\[  \begin{tikzpicture}[
+    > = Latex,  % Arrow head style
+    line width = 0.5pt,
+    error/.style = {font=\Huge, text=red},
+    node distance = 1cm  % Horizontal spacing between nodes
+]
+
+% Top nodes (just text)
+\node (node1) {$ \mathsf{lin}(M) : \seq{ \seq{o} \multimap o }^2 \multimap o                                             $};
+\node[right=of node1] (node2) {};
+\node[right=of node2] (node3) {$\mathsf{lin}(N) : \seq{o,o} \multimap o$};
+
+% Calculate midpoint
+\path (node1) -- coordinate[midway] (midpoint) (node3);
+
+% Error symbol at bottom center
+\node[error, below=3cm of midpoint] (error) {\Huge\textbf{!}};
+
+% Draw connecting lines forming a triangle
+\draw[->, red] (node1) -- (error);
+\draw[->, red] (node3) -- (error);
+
+\end{tikzpicture} \]
+\pause
+
+However, we have a \emph{nested} `structural rule':
+\[      c_o \multimap o : (   \seq{o,o} \multimap o    ) \to (\seq{o} \multimap o)                         \]
+where $ c_o : \seq{o} \to \seq{o,o} $.
+
+
+\end{frame}
+
+
+
+\section{Structural Resource Calculus}
+
+
+
+
+
+\begin{frame}
+\frametitle{  Resource Types  }
+
+\begin{tcolorbox}[title=Grammar of Types]
+\[   \mathsf{RT} \ni \ty, b ::=   o \mid \vec{\ty} \multimap b  \qquad \vec{\ty} ::= \seqdots{\ty}{1}{k}  \qquad ( k \in \mathbb{N})      \]
+
+\end{tcolorbox}
+
+
+
+\vspace{0.3cm}
+
+\begin{tcolorbox}[title=Morphisms of types]
+\begin{gather*}   \begin{prooftree}
+\infer0{        id_o : o \to o             }
+\end{prooftree}                          
+\qquad
+\begin{prooftree}
+\hypo{  \seq{\alpha; \vec{f}} : \vec{b} \to \vec{\ty}             } \hypo{   f : \ty \to b       } 
+\infer2{    \seq{\alpha; \vec{f}} \multimap f : (   \tyl \multimap \ty )  \to (\vec{b} \multimap b)                  }
+\end{prooftree}
+\\[1em]
+            \begin{prooftree}
+         \hypo{  \alpha : [k] \to [l]                     }\hypo{   f_1 : \ty_{\alpha (1)} \to b_1 \ \cdots \   f_k  : \ty_{\alpha (k)} \to b_k  } 
+         \infer2{   \seq{ \alpha; f_1 , \dots, f_k} : \seqdots{\ty}{1}{l} \to \seqdots{b}{1}{k}      }
+         \end{prooftree}           \end{gather*}
+
+\end{tcolorbox}
+
+
+
+
+\end{frame}
+
+\begin{frame}
+\frametitle{ Morphisms as Operations on Resources   }
+
+Rsource Types and morphisms induce a \emph{category}. If one restrict to 
+\[    \mathsf{Int}(\mathsf{RT}) = \{   \seqdots{\ty}{1}{k}     \mid \ty_i \in \mathsf{RT}   \}           \]
+we have a \emph{cartesian category}, where the product is list concatenation.
+
+\begin{tcolorbox}[title=Examples]
+\begin{align*}
+   &    \seq{ \sigma : [2] \cong [2], id_\ty, id_b   } : \seq{\ty,b} \to \seq{b,\ty}  \qquad  &(  \text{ permutations})  \\[1em]                                 
+  &  \pi_i = \seq{ \iota_i :[1] \subseteq  [2]  ; id_{\ty_i}                } : \seq{\ty_1, \ty_2} \to \ty_i  \qquad & (\text{projections} )    \\[1em]   
+  &    \mathsf{c}_\ty  = \seq{ \mathsf{d} : [2] \to [1] ; id_\ty, id_\ty     } : \seq{\ty} \to \seq{\ty,\ty}                                                   & (\text{diagonals})    
+  \\[1em]
+&  \mathsf{c}_o \multimap id_o : (\seq{o,o} \multimap o) \to (  \seq{o} \multimap o   ) & (\text{nested structural rule})
+  \end{align*}
+\end{tcolorbox}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+\frametitle{Structural Resource Terms}
+
+
+\begin{tcolorbox}[title=Grammar of Terms]
+
+\[    \Lambda_{lin} \ni s,t ::= x  \mid \la{x^{f}} s \mid  s\vec{t} \qquad \vec{t} ::= \seqdots{s}{1}{k} \qquad (k \in \mathbb{N})               \]
+
+where $f $ is a resurce morphism.
+
+
+\end{tcolorbox}
+
+
+
+\pause 
+\begin{tcolorbox}[title=Typing Context Formation]
+
+\begin{gather*}
+     \begin{prooftree}
+       \infer0{  () \text{ ctx } }
+\end{prooftree}       
+\qquad
+\begin{prooftree}
+\hypo{  \gamma  \text{ ctx}} \hypo{    x \text{ fresh}           }\hypo{ \tyl \text{ int type} }
+\infer3{  \gamma, x : \tyl   \text{ ctx} }
+\end{prooftree}            
+\end{gather*} 
+For $\gamma = x_1 : \tyl_1,\dots, x_n : \tyl_n $ and $\delta = x_1 : \vec{b}_1 ,\dots, x_n : \vec{b}_n $ we set
+\[  \gamma \otimes \delta = x_1 : \tyl_1 :: \vec{b}_1 ,\dots, x_n : \tyl_n :: \vec{b}_n    \]
+      
+\end{tcolorbox}
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Type System}
+
+\begin{tcolorbox}[title=Rules]
+\[    \begin{prooftree} 
+\infer0{  x : \seq{\ty} \vdash x : \ty }
+\end{prooftree}          
+\qquad
+\begin{prooftree}
+\hypo{  \gamma, x : \tyl \vdash s :b  } \hypo{ f : \vec{b} \to \tyl }
+\infer2{ \gamma \vdash \la{x^f} s : \vec{b} \multimap b }
+\end{prooftree}
+ 		\]
+ 		\[   \begin{prooftree}  
+ 		\hypo{  \gamma_0 \vdash s : \tyl \multimap b  } \hypo{\gamma_1 \vdash \vec{t} : \tyl}
+ 		\infer2{  \gamma_0 \otimes \gamma_1 \vdash s \vec{t} : b   }
+ 		\end{prooftree}              
+\qquad
+\begin{prooftree}
+\hypo{  \gamma_1 \vdash t_1 : \ty_1  \ \cdots \ \gamma_k \vdash t_k : \ty_k       }
+\infer1{  \gamma_1 \otimes \cdots \otimes \gamma_k \vdash \seqdots{t}{1}{k}  :\seqdots{\ty}{1}{k} }
+\end{prooftree} 		
+ 		 \]
+\end{tcolorbox}
+
+
+\vspace{0.3cm}
+
+
+\begin{tcolorbox}
+\begin{itemize}
+
+\item \emph{Relevant} typing context.
+\item \emph{Uniqueness} of typing derivation.
+\end{itemize}
+\end{tcolorbox}
+
+
+
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{ Action of Morphisms       }
+
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightgreen}}p{0.45\textwidth}|>{\columncolor{lightred}}p{0.45\textwidth}|}
+\hline
+% First column (green)
+\vspace{0.3cm}
+\[\begin{prooftree}
+\hypo{\pi}\ellipsis{}{\gamma, x : \tyl \vdash s : b}
+\end{prooftree} \]
+\[ f \ : \ \vec{b} \ \to \  \vec{a}\]
+
+
+& 
+% Second column (red)
+\pause
+\[\begin{prooftree}
+\hypo{\subst{\pi}{x}{f}}\ellipsis{}{\gamma\thinspace^{[\nu]}, x : \vec{b}\thinspace^{[\nu]} \vdash \subst{s}{x}{f} : b}
+\end{prooftree}\]
+\[\nu \ : \ ( \gamma, x : \vec{b}) \ \to \ (\gamma\thinspace^{[\nu]}, x : \vec{b}\thinspace^{[\nu^f_x]} )\]
+\end{tabular}
+\end{center}
+\pause
+
+\begin{center}
+\begin{tabular}{|>{\columncolor{lightgreen}}p{0.45\textwidth}|>{\columncolor{lightred}}p{0.45\textwidth}|}
+\hline
+% First column (green)
+\[ 
+\begin{prooftree}
+\hypo{\pi}\ellipsis{}{\gamma\vdash s : b}
+\end{prooftree}
+\]
+\[  g \ : \  b \ \to \ c \]
+
+
+& 
+% Second column (red)
+\pause
+\[ 
+\begin{prooftree}
+\hypo{[g]\thinspace\pi}\ellipsis{}{\gamma\thinspace^{[\mu]}   \vdash [g]\thinspace s : c}
+\end{prooftree}
+\]
+\[        \mu \ : \ \gamma \ \to \ \gamma^{[\mu]}            \]
+
+\end{tabular}
+\end{center}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{ Acting on terms  }
+
+
+\begin{tcolorbox}[title=Coherent Operation]
+\begin{itemize}
+
+\item   Let $ s \ = \ x\thinspace \seq{ \thinspace y \thinspace \seq{x}\thinspace }  $ with 
+\[     x : \seq{ \thinspace  \seq{o} \multimap o  , o   \thinspace }\thinspace,\thinspace y : \seq{\thinspace \seq{o} \multimap o \thinspace}    \] and 
+\[      f  \  = \   \seq{\thinspace id\thinspace;\thinspace c_{o} \multimap o ,\thinspace o \thinspace}            \]
+then we have
+\[    \subst{s}{x}{f}  \   =  \  x\thinspace \seq{ \thinspace y \thinspace \seq{x}\thinspace, \thinspace y \thinspace \seq{x}\thinspace }   \]
+with \[ x : \seq{ \thinspace  \seq{o} \multimap o  , o, o   \thinspace }\thinspace,\thinspace y : \seq{\thinspace \seq{o} \multimap o, \seq{o} \multimap o \thinspace} \]
+
+\end{itemize}
+
+\end{tcolorbox}
+
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{ Exponential and Linear Reductions    }
+\emph{LTS} with 
+\[  (\gamma \vdash s : \ty)  \ \to_{\theta; f}  (\gamma' \vdash s' : \ty') \qquad   \theta : \gamma \to \gamma' \qquad f : \ty' \to \ty   \]
+\pause
+\begin{tcolorbox}[title=Reduction Rules (Ground Steps)] 
+\[  (\gamma \vdash  \la{x^f} s : \tyl \multimap b ) \ \to^e_{ \nu ; \nu_x \multimap b  } \ (\gamma^{[\nu]} \vdash \la{x^{ \tyl\thinspace^{[\nu_x]} }} \subst{s}{x}{f}  : \tyl\thinspace^{[\nu_x]} \multimap b    )                                                            \] 
+\[    (\gamma \otimes \delta \vdash (\la{x} s)\vec{t} : b ) \ \to^l_{\sigma; b} \ ( (\gamma \otimes \delta)^{[\sigma]} \vdash \subst{s}{x}{\vec{t}} : b  )                                         \]
+\end{tcolorbox}
+\pause
+\begin{tcolorbox}[title=Reduction Rules (Interaction)]
+\[         \begin{prooftree}
+   \hypo{  (\gamma \vdash s : \tyl \multimap b) \ \to_{\theta; f \multimap g}   \  (\gamma' \vdash s' : \tyl' \multimap b')                }
+   \infer1{     (\gamma \otimes \delta \vdash s \vec{t}  : b ) \ \to_{ \theta \otimes \mu } \ (  \gamma' \otimes \delta^{[\mu]} \vdash s' [f]\vec{t} : b' )                                                   } 
+\end{prooftree} \]
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}
+
+\frametitle{ Termination and Confluence }
+
+
+\begin{theorem}
+Exponential and linear reductions terminate.
+\end{theorem}
+
+\begin{itemize}
+\item \textbf{Logical relations} \ $\rightsquigarrow$ \ exponential.
+\item  \textbf{Decreasing size} \ $     \rightsquigarrow        $    linear.  \
+\end{itemize}
+\pause
+
+\begin{theorem}
+Exponential and linear reductions are confluent.
+\end{theorem}
+
+\[              s \mapsto \mathsf{nf}^e(s) = \textbf{ the linearization of } s                      \]
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{  Encoding our Favourite Term    }
+
+\begin{tcolorbox}[title=Iterators]
+
+ \scalebox{0.7}{\parbox{1.05\linewidth}{
+\begin{prooftree}
+\infer0{  x : \seq{} , z : \seq{o} \multimap o                       }  \infer0{ x : \seq{}, z : \seq{o}\multimap o   \vdash   z : \seq{o} \multimap o  } \infer0{x : \seq{o}, z : \seq{}  \vdash x : o}\infer2{   x : \seq{o}, z : \seq{\seq{o} \multimap o } \vdash z \seq{x} : o       }
+\infer2{            x : \seq{o}, z : \seq{\seq{o} \multimap o, \seq{o} \multimap o } \vdash z \seq{ z\seq{x}} : o            }  \hypo{  c_{\seq{o} \multimap o}: \seq{ \seq{o} \multimap o } \to \seq{\seq{o} \multimap o}^2          }
+\infer2{             x : \seq{o} \vdash \la{z^f} z \seq{  z \seq{x} } : \seq{\seq{o,o} \multimap o } \multimap o                          }
+ \end{prooftree}}}
+\end{tcolorbox}
+\vspace{0.5cm }
+
+ We can type \[  x :o \vdash   (\la{z^{c_{\seq{o} \multimap o}}} z \thinspace \seq{ \thinspace  z \thinspace \seq{x} \thinspace}) \ \seq{ \thinspace \la{z^{\seq{o,o}}} \thinspace v\thinspace \seq{z} \thinspace \seq{z}  \thinspace }  : o\]
+
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{   Everything's on the Table       }
+
+\[ (\la{z^{c_{\seq{o} \multimap o}}} z \thinspace \seq{ \thinspace  z \thinspace \seq{x} \thinspace}) \ \seq{ \thinspace \la{z^{c_o}} \thinspace v\thinspace \seq{z} \thinspace \seq{z}  \thinspace } \ \to_{id;id} \ (\la{z^{\seq{\seq{o} \multimap o}^2}} z \thinspace \seq{ \thinspace  z \thinspace \seq{x} \thinspace}) \ \seq{ \thinspace \la{z^{c_o}} \thinspace v\thinspace \seq{z} \thinspace \seq{z}  \thinspace }^2 \]
+by the exponential step \[   \la{z^{c_{\seq{o} \multimap o}}} z \thinspace \seq{ \thinspace  z \thinspace \seq{x} \thinspace}  \ \to_{id ;  c_{\seq{o} \multimap o} \multimap o} \  \la{z^{\seq{\seq{o}\multimap o }^2}} z \thinspace \seq{ \thinspace  z \thinspace \seq{x} \thinspace}    \]
+and 
+\[  (\la{z^{\seq{\seq{o} \multimap o}^2}} z \thinspace \seq{ \thinspace  z \thinspace \seq{x} \thinspace}) \ \seq{ \thinspace \la{z^{c_o}} \thinspace v\thinspace \seq{z} \thinspace \seq{z}  \thinspace }^2  \ \to_{c^4_o; id} \    (\la{z^{\seq{\seq{o} \multimap o}^2}} z \thinspace \seq{ \thinspace  z \thinspace \seq{x}^2 \thinspace}^2) \ \seq{ \thinspace \la{z^{\seq{o}^2}} \thinspace v\thinspace \seq{z} \thinspace \seq{z}  \thinspace }^2               \]
+by the exponential step
+\[          \la{z^{c_o}} \thinspace v\thinspace \seq{z} \thinspace \seq{z} \to_{id; c_o \multimap o}    \la{z^{\seq{o,o}}} \thinspace v\thinspace \seq{z} \thinspace \seq{z}              \]
+
+\end{frame}
+
+
+
+
+\section{Applications}
+
+\begin{frame}
+\frametitle{   Linearizing Type Systems         }
+
+\begin{tcolorbox}
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item Simply typed terms and idempotent intersection type derivations can be embedded in the structural resource calculus. \pause
+\item The embdeddings preserve and \emph{facorize} the $ \beta$-reduction:
+\[      M \to N   \qquad       \mathsf{struct}(M) \to^e t \to^l \mathsf{struct}(N)                       \]
+for some structural term $ t .$ \pause
+\item We can then \emph{prove} computational properties of type systems exploiting their linearizations.
+\end{itemize}
+\end{tcolorbox}
+
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Collapsing Intersection Types, Operationally}
+\begin{tcolorbox}
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item We can compute both \emph{cartesian} (aka Scott) and \emph{linear} relational semantics by exploiting the structural resource calculus: 
+\[    \sem{\mathsf{scott}}{M} = \{  (\gamma; \ty) \mid \text{ there exists } s \lhd M, \gamma \vdash s : \ty       \}                                                  \]                                                
+\[    \sem{\mathsf{lin}}{M} = \{  (\gamma; \ty) \mid \text{ there exists } s \lhd M, \gamma \vdash_{lin} s : \ty       \}      \pause                                            \]                                                
+\item \emph{Proof-relevant} extensional collapse:
+\[    \mathsf{nf}(-)^e  :  \mathcal{T}_{\mathsf{cart}}(M)(\gamma;\ty) \to \sum_{\delta; b} \mathcal{T}(M)_{\mathsf{lin}}(\delta; b) \times \mathsf{RT}(b, \ty  ) \times \mathsf{Ctx}(\delta, \gamma)                                           \]
+from which one can prove Ehrhard's collapse \[  \sem{\mathsf{scott}}{M} \ = \ \downarrow \sem{\mathsf{lin}}{M}                    \]
+\end{itemize}
+\end{tcolorbox}
+\end{frame}
+
+\begin{frame}
+\frametitle{Conclusions}
+
+\begin{tcolorbox}[title=Many perspectives]
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item Extension to System $T $, System $F $ and effectful calculi.
+\item Abstract machine for the exponential reduction. \pause
+\item Modular method to establish complexity bounds. \pause
+\item G\"{o}del's Koan? (`canonical' combinatorial proof of termination). \pause
+\item Proof-relevant collapse as a 2-dimensional categorical construction. \pause
+\item Connecitons with interactive semantics.
+\end{itemize}
+\end{tcolorbox}
+
+\end{frame}
+
+
+\begin{frame}
+\centering
+\huge{Thank You!}
+\end{frame}
+
+\end{document}

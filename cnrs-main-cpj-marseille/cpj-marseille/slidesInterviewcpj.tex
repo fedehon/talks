@@ -1,0 +1,937 @@
+\documentclass[aspectratio=169, dvipsnames,table,xcdraw]{beamer}
+
+\usepackage{beamerthemeshadow}
+\setbeamercovered{transparent}
+\usepackage{xcolor}
+\usepackage[english]{babel}
+\usepackage{tcolorbox}
+\usetheme{Dresden}
+
+\usepackage{changepage}
+\usepackage{enumitem}
+\usepackage[autoplay, loop]{animate}
+\makeatletter
+
+\setbeamertemplate{footline}{%
+\hfill            \insertframenumber{} / \inserttotalframenumber\hspace*{1ex}
+    }
+
+\makeatother
+\definecolor{blue}{RGB}{51,131,255}
+\definecolor{light-gray}{gray}{0.95}
+
+\setbeamercolor{alerted text}{fg=black}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{block body}{bg=normal text.bg!10! light-gray}
+\setbeamercolor{block title alerted}{use={normal text,alerted text},fg=alerted text.fg!75!normal text.fg,bg=normal text.bg!75!black}
+\setbeamercolor{block title}{bg=MidnightBlue}
+
+\setbeamercolor{fine separation line}{}
+\setbeamercolor{frametitle}{bg=MidnightBlue!90, fg=brown}
+\setbeamercolor{item projected}{fg=black}
+\setbeamercolor{separation line}{}
+\setbeamercolor{sidebar}{bg=red}
+\setbeamercolor{sidebar}{parent=palette primary}
+\setbeamercolor{structure}{bg=black, fg=MidnightBlue}
+\setbeamercolor{subsection in sidebar}{fg=brown}
+\setbeamercolor{subsection in sidebar shaded}{fg=grey}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{titlelike}{fg=white}
+\setbeamercolor{emph}{fg=BrickRed}
+\renewcommand<>{\emph}[1]{%
+  {\usebeamercolor[fg]{emph}\only#2{\itshape}#1}%
+}
+
+
+%\setbeamercolor{background canvas}{bg=black}
+%\setbeamercolor{normal text}{fg=white}
+
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamercolor{frametitle}{fg=white}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle}{  \begin{beamercolorbox}[sep=0.1cm,ht=1.7em,wd=\paperwidth]{frametitle}
+\insertframetitle 
+
+         \end{beamercolorbox}
+}
+
+
+
+\usepackage[utf8]{inputenc} 
+\usepackage{mathtools}
+\usepackage{amsmath}
+% inference trees
+\usepackage{ebproof}
+\usepackage[autostyle]{csquotes}
+%\usepackage{colortbl}
+% better bibliography
+\usepackage[doi=false]{biblatex}
+\addbibresource{thesis.bib}
+\newcommand*{\citehere}[1]{{\footnotesize\fullcite{#1}}}
+
+% fonts & symbols
+\usepackage[T1]{fontenc} 
+\usepackage{lmodern} 
+\usepackage{amssymb} 
+\usepackage{stmaryrd} 
+\usepackage{cmll}
+% tikz
+\usepackage{graphicx}
+\usepackage{tikz-cd}
+\usepackage{tkz-graph}
+\usetikzlibrary{matrix,arrows,decorations.markings,decorations.pathmorphing,shapes.callouts, shapes.geometric}
+\tikzset{
+  onslide/.code args={#1}{%
+    \alt<#1>{}{\pgfkeysalso{transparent}}%
+  },
+  only/.code args={<#1>#2}{%
+    \only<#1>{\pgfkeysalso{#2}}%
+  },
+  alt/.code args={<#1>#2#3}{%
+    \only<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}%
+  },
+  temporal/.code args={<#1>#2#3#4}{%
+    \temporal<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}{\pgfkeysalso{#4}}%
+  },
+}
+
+% theorems
+\usepackage{amsthm}
+\newtheorem{thm}{Theorem}[subsection]
+
+
+% todonotes
+\usepackage[textsize=footnotesize]{todonotes}
+\newcommand\LV[1]{\todo[fancyline,color=yellow!20!white]{L: #1}}
+\newcommand\FO[1]{\todo[fancyline,color=cyan!25!white]{F: #1}}
+\newcommand\tikzmark[1]{%
+  \tikz[remember picture,overlay]\node (#1) {};%
+}
+
+\DeclareSymbolFont{extraup}{U}{zavm}{m}{n}
+\DeclareMathSymbol{\varheart}{\mathalpha}{extraup}{86}
+
+\newcommand\Connect[3][]{%
+\tikz[remember picture,overlay]
+  \draw[->,red,>=latex,#1] (#2.north east) -- ( $ (#3.north west) + (-20pt,0) $ );%
+}
+
+\def\leftset{(0,0) circle(1.5cm)}
+\def\rightset{(0:2.5cm) circle(1.5cm)}
+\def\belset{(-2:1) circle(1.5cm)}
+
+%
+% paper-specific notations
+%
+\tikzstyle{b} = [rectangle, draw, fill=blue!20, node distance=2cm, text width=10em, text centered, rounded corners, minimum height=2em, thick]
+
+\newcommand*{\toes}{\rightsquigarrow}
+
+\AtBeginSubsection[]{
+  \frame<beamer>{ 
+    \frametitle{Outline}   
+
+\tableofcontents[currentsection,currentsubsection,sectionstyle=show/hide,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/show/shaded/shaded]}
+}
+
+
+\input{macro}
+
+
+\title{  \textbf{Federico Olimpieri}}
+\subtitle{Audition concours de recrutement\\ Chaire Professeur Junior (CPJ-1430) :\\ `Informatique et Mathématiques au service de la société'}
+\author{}
+\date{Marseille, 17/07/2024}
+
+
+
+\begin{document}
+
+\frame{
+  \titlepage}
+
+\AtBeginSection[]
+{
+ \begin{frame} \frametitle{My Presentation in Two Points}
+   \tableofcontents[currentsection]\end{frame}
+ }
+  
+%\begin{frame} \frametitle{Ma présentation en trois points} \tableofcontents[]\end{frame}
+
+
+
+
+
+
+
+
+
+\section{Research}
+
+\begin{frame}
+\frametitle{Research Experience} 
+
+\begin{itemize}[leftmargin=0.2cm, label=\textbullet, font=\LARGE \color{blue}]
+\item {\color{violet}{2017-20 PhD between Marseille (I2M) and Rome}}\vspace{0.2cm}
+ \begin{itemize}[leftmargin=2.1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm] \footnotesize
+\item[\color{MidnightBlue}{Supervisors:}]   L. Regnier, L. Vaux and L.T. de Falco. 
+\end{itemize}
+  \vspace{0.3cm}
+  \item {\color{violet}{2020-21 PostDoc, LIPN, Université Sorbonne Paris Nord}}
+\vspace{0.2cm}
+ \begin{itemize}[leftmargin=1.5cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm]\footnotesize
+\item[\color{MidnightBlue}{Project:}] ANR Cogitare (F. Breuvart).
+\end{itemize}
+\vspace{0.3cm}
+\item {\color{violet}{2021-24 PostDoc, School of Mathematics, University of Leeds }}
+\vspace{0.2cm}
+ \begin{itemize}[leftmargin=1.5cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm]\footnotesize
+\item[\color{MidnightBlue}{Project:}] AFOSR Grant (N. Gambino).
+\end{itemize}
+\vspace{0.3cm}
+   \item {\color{violet}{2024 PostDoc, LIS, Aix-Marseille Université}} \vspace{0.2cm}
+ \begin{itemize}[leftmargin=1.5cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm
+ ]\footnotesize
+\item[\color{MidnightBlue}{Project:}] EPIQ (P. Clairambault).
+\end{itemize} 
+\vspace{0.1cm}
+\end{itemize}
+
+\begin{tcolorbox}
+{\color{violet}{ 09/2024 }}  {\color{violet}{MSCA postdoctoral fellowship}} in Bologna.\vspace{0.2cm}
+ \begin{itemize}[leftmargin=1.5cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm]
+\item[\color{MidnightBlue}{Project:}] REGALIA (PI), HORIZON-MSCA-2023-PF-01-01.
+\item[\color{MidnightBlue}{Budget:}] 176k euros. 
+\end{itemize}
+\end{tcolorbox}
+
+
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Research Topics}
+
+\begin{itemize}[label=\textbullet, font=\LARGE \color{blue}]  
+\setlength\itemsep{0.6em}
+
+
+\item  2-dimensional semantics for PL \textbf{[LICS21, CSL21, POPL23]}.
+
+
+\item Approximation with effects \textbf{[LMCS22]}.
+
+
+\item  Game semantics \textbf{[LICS23, TABLEAUX23]}.
+
+
+
+\item Rewriting and Coherence \textbf{[CSL24]}.
+
+
+%\begin{footnotesize}\begin{itemize}[label=$\bullet$, font=\LARGE \color{violet}] \item  \textbf{[Arxiv'23]} \end{itemize}\end{footnotesize}
+
+\end{itemize}
+\vspace{0.2cm}
+\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black, title=Invited Talks, left=2pt, right=2pt]
+Workshop ITRS (2021), workshop DIAPASoN (2023), IRIF (2021, 2022), Cambridge (2022, 2023), Oxford (2023), \dots 
+ \end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Service to the Community]
+\textbf{PC member} (TLLA24), \textbf{organizer} (Dil$\lambda $2024 at CIRM), (sub)reviewer (LICS, FSCD, LMCS...).
+\end{tcolorbox}
+
+
+
+\end{frame}
+
+
+\begin{frame}
+
+\frametitle{International Collaborations and PhD Supervision}
+
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black, title=Scientific collaborators, left=2pt, right=2pt]
+\begin{itemize}[label=\textbullet, font=\LARGE \color{blue}] 
+\item \textbf{AMU} Clairambault (LIS), Regnier (I2M), Vaux (I2M).
+\item \textbf{Paris} Breuvart (LIPN), Ehrhard (IRIF), Manzonetto (IRIF), Melliès (IRIF), Paquet (LIPN), Vanoni (IRIF).
+\item \textbf{UK} Acclavio (Sussex), Barbarossa (Bath), Curzi (Birmingham), Fiore (Cambridge), Gambino (Manchester), Guerrieri (Sussex), Saville (Sussex).
+\item \textbf{Italy} Dal Lago (Bologna), Tortora de Falco (Roma). 
+ \end{itemize}
+   \end{tcolorbox}
+
+\vspace{0.3cm}
+
+\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black, title=PhD co-supervision (with N. Gambino), left=2pt, right=2pt] 
+\begin{itemize}[label=\textbullet, font=\LARGE \color{blue}] 
+\item Matteo Spadetto (3rd year), homotopy type theory.
+\end{itemize}
+ \end{tcolorbox}
+
+
+
+
+\end{frame}
+
+
+\begin{frame} \frametitle{A Research Topic: 2-Dimensional Semantics for PL }
+ \begin{overprint}[11cm] 
+  \onslide<1>
+ 
+\[
+\begin{tikzpicture}[
+    ce/.style={draw,circle,fill,red, size=0.1cm},
+    se/.style={draw,star,star points=5,star point ratio=0.5,fill=green, minimum size=0.1cm}
+    ]
+    
+    
+
+    \begin{scope}
+\draw \leftset node[,yshift=3mm] {};
+ \node  (C) at (-0.5, 0.5) {$M : A \Rightarrow B$  };
+ \node  (D) at (0.5, -0.5) {$N : A \Rightarrow B$  };
+  \node  (A) at (0, 1.5) {  };
+  \node  (ex) at (-1.3, 1.8) { Syntax };
+    \end{scope}
+
+    \begin{scope}[shift={(5cm,0cm)}]
+    \draw \leftset node[,yshift=3mm] {};
+    \node  (E) at (0, 0) { \begin{tikzcd}[row sep=huge, ampersand replacement=\&]
+   \sem{}{A}
+     \arrow[r, bend left=65, "\sem{}{M}"{name=f}]
+     \arrow[r, bend right=65, "\sem{}{N}"{name=h, swap}]
+     \arrow[from=f.south-|h,to=h,equal,shorten=10pt,""] 
+      \&
+   \sem{}{B}
+\end{tikzcd}  };
+          \node  (B) at (0, 1.5) { };
+            \node  (ex) at (1.3, 1.8) { Semantics };
+             \node  (p) at (5, 0.5) { \includegraphics[height=5cm]{scott} };
+    \end{scope}
+    
+    
+    
+    \draw [->, thick, name="j", bend left] (A) to node[auto] {$ \textcolor{red}{\sem{}{-}} $} (B)  ;
+
+
+
+    
+     \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[->,
+line join=round,
+decorate, decoration={
+    zigzag,
+    segment length=4,
+    amplitude=.9,post=lineto,
+    post length=2pt
+}]
+  \draw[estun1] (C)--(D);
+\end{tikzpicture}
+\]
+ \onslide<2>
+\[
+\begin{tikzpicture}[
+    ce/.style={draw,circle,fill,red, size=0.1cm},
+    se/.style={draw,star,star points=5,star point ratio=0.5,fill=green, minimum size=0.1cm}
+    ]
+
+    \begin{scope}
+\draw \leftset node[,yshift=3mm] {};
+ \node  (C) at (-0.5, 0.5) {$M : A \Rightarrow B$  };
+ \node  (D) at (0.5, -0.5) {$N : A \Rightarrow B$  };
+  \node  (A) at (0, 1.5) {  };
+    \node  (ex) at (-1.3, 1.8) { Syntax };
+    \end{scope}
+    
+
+
+    \begin{scope}[shift={(5cm,0cm)}]
+    \draw \leftset node[,yshift=3mm] {};
+    \node  (E) at (0, 0) { \begin{tikzcd}[row sep=huge, ampersand replacement=\&]
+   \sem{}{A}
+     \arrow[r, bend left=65, "\sem{}{M}"{name=f}]
+     \arrow[r, bend right=65, "\sem{}{N}"{name=h, swap}]
+     \arrow[from=f.south-|h,to=h,Rightarrow,shorten=10pt,"\beta"] 
+      \&
+   \sem{}{B}
+\end{tikzcd}};
+        \node  (F) at (0.5, -0.5) { };
+          \node  (B) at (0, 1.5) { };
+                      \node  (ex) at (1.3, 1.8) { Semantics };
+                    \node  (p) at (4.5, -2) { \includegraphics[height=3cm]{fiore} };
+                     \node  (p) at (5.5, 2) { \includegraphics[height=1.5cm]{seely} };
+    \end{scope}
+    
+   
+    
+    
+      \draw [->, thick, name="j", bend left] (A) to node[auto] {$ \textcolor{red}{\sem{}{-}} $} (B)  ;
+
+
+    
+     \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[->,
+line join=round,
+decorate, decoration={
+    zigzag,
+    segment length=4,
+    amplitude=.9,post=lineto,
+    post length=2pt
+}]
+  \draw[estun1] (C)--(D);
+\end{tikzpicture}
+\]
+
+\onslide<3>
+\[
+\begin{tikzpicture}[
+    ce/.style={draw,circle,fill,red, size=0.1cm},
+    se/.style={draw,star,star points=5,star point ratio=0.5,fill=green, minimum size=0.1cm}
+    ]
+    
+    
+    
+
+    \begin{scope}
+\draw \leftset node[,yshift=3mm] {};
+ \node  (C) at (-0.5, 0.5) {$M : A \Rightarrow B$  };
+ \node  (D) at (0.5, -0.5) {$N : A \Rightarrow B$  };
+  \node  (A) at (0, 1.5) {  };
+    \node  (a1) at (0.1, -1.5) {  };
+        \node  (ex) at (-1.3, 1.8) { Syntax };
+    \end{scope}
+    
+
+
+    \begin{scope}[shift={(5cm,0cm)}]
+    \draw \leftset node[,yshift=3mm] {};
+    \node  (E) at (0, 0) { \begin{tikzcd}[row sep=huge, ampersand replacement=\&]
+   \sem{}{A}
+     \arrow[r, bend left=65, "\sem{}{M}"{name=f}]
+     \arrow[r, bend right=65, "\sem{}{N}"{name=h, swap}]
+     \arrow[from=f.south-|h,to=h,Rightarrow,shorten=10pt,"\beta"] 
+      \&
+   \sem{}{B}
+\end{tikzcd} };
+                    \node  (ex) at (1.3, 1.8) { Semantics };
+          \node  (B) at (0, 1.5) { };
+              \node  (a2) at (0.1, -1.5) {  };
+               \node  (p) at (5.5, 0.5) { \includegraphics[height=5cm]{intdist} };
+                   \end{scope}
+                   
+                   
+                   
+                    
+    
+    
+      \draw [->, thick, name="j", bend left] (A) to node[auto] {$ \textcolor{red}{\sem{}{-}} $} (B)  ;
+        \draw [->, thick, name="j", bend left] (a2) to node[auto] {$ \text{syntactic presentation (LICS21)}$} (a1)  ;
+
+
+
+    
+     \tikzstyle{estun}=[->,
+line join=round,
+decorate, decoration={
+    zigzag,
+    segment length=4,
+    amplitude=.9,post=lineto,
+    post length=2pt
+}]
+ \tikzstyle{estun1}=[->,
+line join=round,
+decorate, decoration={
+    zigzag,
+    segment length=4,
+    amplitude=.9,post=lineto,
+    post length=2pt
+}]
+  \draw[estun1] (C)--(D);
+\end{tikzpicture}
+\]
+
+
+
+%\begin{scope}[shift={(1.1cm,-3cm)}]  \draw \belset node[,yshift=3mm] {};
+   %  \node  (b1) at (-0.5, 0) { p };\node  (b2) at (2.5, 0) { p };\end{scope}
+
+\end{overprint}
+
+  %\node  (q) at (1, -3.5) { \includegraphics[height=2cm]{question} };
+
+     %
+
+
+\end{frame}
+
+\begin{frame}
+\frametitle{My Paper  LICS2021}
+
+
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black, title=Impact on the scientific community]
+\begin{itemize}[label=$ \bullet$, font=\LARGE \color{red}]
+\item \textbf{Impactful} single author paper on 2-dimensional semantics. 
+\item Since then, it has become a very \textbf{lively} research domain (3xLICS2024).
+\end{itemize}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[title=Main results, height=49mm, left=1pt, right=1pt]
+\begin{itemize}[label=$ \bullet$, font=\LARGE \color{red}]
+\item Concrete \textbf{explanation} of the model.
+\item Connection with the theory of resource approximation.\\
+(\textbf{Taylor expansion} [Ehrhard-Regnier]; \textbf{Intersection types} [Coppo-Dezani])
+\end{itemize}
+\[      
+ \sem{}{M} = \{  \text{p is an approximation of } M \} 
+ \qquad
+       \scalebox{0.6}{\parbox{1.05\linewidth}{ \begin{tikzpicture}
+   
+ \begin{scope}
+                                                                     \node (x)  at (1, 1) {};
+
+ \end{scope}
+   
+   \begin{scope}[shift={(4cm, 0cm)}]
+        \shade[top color=blue!40!white,opacity=0.75] 
+        (-1,0) arc (180:0:1cm and 0.5cm) -- (0,-2) -- cycle;
+                   \node  (C) at (0, 0) {$p$  };
+        \draw [thick](-1,0) arc (180:360:1cm and 0.5cm) -- (0,-2) -- cycle;
+        \draw [thick](-1,0) arc (180:0:1cm and 0.5cm);
+           \node  (A) at (0, -2.5) {$M$  };
+           \shade[top color=yellow!40!white,opacity=0.75]
+           (2,0) arc (180:0:1cm and 0.5cm) -- (3,-2) -- cycle;
+        \draw [thick](2,0) arc (180:360:1cm and 0.5cm) -- (3,-2) -- cycle;
+        \draw [thick](2,0) arc (180:0:1cm and 0.5cm);
+                   \node  (D) at (3, 0) {$q$  };
+           \node  (B) at (3, -2.5) {$N$  };
+                              \node  (E) at (6, 0) { };
+                                                            \node  (F) at (6, -3.5) { };
+                                                                          \end{scope} 
+
+          
+           \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[->, thick,>=latex]
+            \draw[estun1] (C)--(D); 
+           \draw[estun1] (A)--(B); 
+                   %   \draw[estun1] (B)--(F);
+    \end{tikzpicture}  }}    
+\]
+\end{tcolorbox}
+
+
+
+
+
+\end{frame}
+
+
+ 
+
+
+
+  \begin{frame}
+\frametitle{Research Project: Towards the Categorification of Program Approximation} 
+
+
+ \begin{tcolorbox}[colback=red!5!white,colframe=red!75!black, title=Overall objective]
+Modular development of the theory of program approximation \textit{via} the \textbf{duality} syntax/semantics.
+ \end{tcolorbox}
+ 
+ \vspace{0.3cm}
+
+
+\begin{tcolorbox}[title=My project in 3 points]
+  \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+   \vspace{0.3cm}
+   \item Categorical axiomatization of program approximation. 
+   \vspace{0.3cm}
+   \item \textbf{Transforming quality into quantity}.
+   \vspace{0.3cm}
+   	\item Applications to effectful programming and higher-order model checking.
+   \end{itemize}
+    \end{tcolorbox}
+
+  \end{frame}
+  
+ \begin{frame} 
+\frametitle{A Tale of Two Cities}
+
+
+\begin{columns}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Qualitative approximation, colframe=green!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+
+\begin{tcolorbox}[title=Question]
+What is computed? 
+\end{tcolorbox}
+\begin{center}
+
+\vspace{0.2cm}
+
+\begin{tcolorbox}
+\textbf{Information approximation} 
+\\(Scott continuity)
+\end{tcolorbox}
+
+
+\includegraphics[height=1cm]{yeno}
+
+
+
+\end{center}  
+ \end{minipage}}
+    \end{column}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Quantitative approximation, colframe=red!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+
+\begin{tcolorbox}[title=Question]
+How many resources are used?\\
+(time, space \dots)
+\end{tcolorbox}
+\begin{center}
+\begin{tcolorbox}
+\textbf{Resource approximation} 
+\\(Taylor expansion)
+
+\end{tcolorbox}
+\includegraphics[height=1.5cm]{meter}
+\end{center}      
+  \end{minipage}}
+    \end{column}
+\end{columns}   
+
+
+\end{frame}   
+
+
+     
+
+
+\begin{frame}
+\frametitle{From Quality to Quantity}
+
+\begin{tcolorbox}[title=Question]
+How do we bridge the two approaches to approximation?
+\end{tcolorbox}
+\vspace{0.1cm}
+ \begin{overprint} 
+    \onslide<1> 
+\begin{tcolorbox}[title=First answer (Ehrhard2012), height=49mm]
+\[\noindent\begin{tikzpicture}[overlay,xshift=20pt]
+\node (A) at (-1,-0.5) {Logical relations};
+\node (B) at (-5,-0.5) {\includegraphics[height=2.5cm]{carbo}};
+\node (C) at (3, -0.5) {\includegraphics[height=2.5cm]{carboquant}};
+\node (D) at (-1.8,1.3) {};
+\node (E) at (-0.2,1.3) {};
+\node (cl1) at (-3.5, 2.5) {};
+\node (cl2) at (1.5, 2.5) {};
+
+
+ \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[purple, ->, thick,>=latex]
+  \tikzstyle{estun2}=[green, ->, thick,>=latex]
+            \draw[estun1] (B)--(A);
+                        \draw[estun1] (A)--(C); 
+; 
+
+\end{tikzpicture}\]
+
+\vspace{1.7cm}
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item \textbf{Strength} Powerful categorical approach. 
+\item \textbf{Weakness} Implicit and not effective.
+\end{itemize}
+
+
+
+
+\end{tcolorbox}
+    \onslide<2> 
+\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black, title=My goal, height=52mm]
+\[\noindent\begin{tikzpicture}[overlay,xshift=20pt]
+\node (A) at (-1,-0.5) {2-dimensional semantics};
+\node (B) at (-5,-0.5) {\includegraphics[height=2.5cm]{carbo}};
+\node (C) at (3, -0.5) {\includegraphics[height=2.5cm]{carboquant}};
+\node (D) at (-1.8,1.3) {};
+\node (E) at (-0.2,1.3) {};
+\node (cl1) at (-3.5, 2.5) {};
+\node (cl2) at (1.5, 2.5) {};
+
+
+ \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[purple, ->, thick,>=latex]
+  \tikzstyle{estun2}=[green, ->, thick,>=latex]
+            \draw[estun1] (B)--(A);
+                        \draw[estun1] (A)--(C); 
+; 
+
+\end{tikzpicture}\]
+
+\vspace{1.7cm}
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item effective translation (\textbf{algorithm} given by \textbf{rewriting}).
+\item \textbf{Overcoming} the opposition operational vs denotational semantics.
+\item \textbf{Application} Normalization-by-Approximation.
+\end{itemize}
+\end{tcolorbox}
+
+\end{overprint}
+
+
+
+
+\end{frame}
+
+    
+    
+    
+
+
+\begin{frame}
+\frametitle{Scientific Integration in the LSC group at  LIS}
+
+\begin{tcolorbox}[title=What I will bring]
+\begin{itemize}[label=\textbullet, font=\LARGE \color{blue}]
+\item Strengthening of the collaboration between LSC and LDP.
+\item Expertise in `categorical approach' to syntax.
+\end{itemize}
+\end{tcolorbox}
+
+
+\vspace{0.1cm}
+
+
+
+
+\begin{itemize}[label=\textbullet, font=\LARGE \color{blue}]
+\item  \textbf{Collaborators LIS} Clairambault (categories and game semantics), Santocanale (categories), Crubillé (probabilistic computation). 
+\item  \textbf{Collaborators I2M} Ara (categories), Vaux (categories and approximation theory), Regnier (GoI and approximation theory). 
+\end{itemize}\pause
+
+\vspace{0.2cm}
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black]
+\textbf{PhD} Resource approximation for polymorphism and dependent types.
+\end{tcolorbox}
+
+
+
+
+\end{frame}
+
+
+\section{Teaching}
+
+\begin{frame}
+\frametitle{Teaching Experience ($\sim 200h$)}
+
+\begin{itemize}[leftmargin=0cm]
+\item {\color{violet}{Aix-Marseille Université (maths \& CS 128h)}}
+\vspace{0.1cm}
+ \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item   TD/TP for bachelor modules (e.g., \textbf{Math Language}). 
+\item  \emph{Forum des Maths} and \emph{Stage Hippocampe} (outreach).
+%\item[\color{MidnightBlue}{Enseignement:}] CME (2 ans).
+\end{itemize} \vspace{0.5cm}
+\item {\color{violet}{Université Sorbonne Paris Nord (Computer Science, 36h)}}
+\vspace{0.2cm}
+ \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item  TD/TP for \textbf{Systems and Networks} (2nd year).
+\item  Co-supervision of network programming projects in C. 
+\end{itemize}\vspace{0.5cm}
+\item {\color{violet}{University of Leeds (Computer Science, 36h)}}
+\vspace{0.2cm}
+ \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+\item  Tutorials for \textbf{Algorithms and Data Structures} (2nd year).
+%\item[\color{MidnightBlue}{Enseignement:}] 
+
+\end{itemize}
+
+\end{itemize}
+
+
+
+
+
+\end{frame}
+
+
+
+
+\begin{frame}
+\frametitle{Teaching at AMU}
+
+
+
+\begin{overprint}[10cm]\onslide<1>
+\footnotesize
+\begin{itemize}%\setlength\itemsep{0.5em}
+\item \textbf{\textcolor{red}{Systems}}
+  \[\begin{tabular}{|l|l|}
+\hline
+ \textbf{Module} & \textbf{Level}  \\
+  \hline 
+  Programmation C et systèmes & \quad S4, \text{L2 Info}  \\
+Systèmes d'exploitation &  \quad S5, \text{L2 Info}  \\
+ \hline
+\end{tabular} \]
+\item \textbf{\textcolor{red}{Programming and algorithms}}
+\[\begin{tabular}{|l|l|}
+\hline
+ \textbf{Module} & \textbf{Level}  \\
+  \hline 
+Algorithmes et structures discrètes &  \quad S4, \text{L2 Info-Math} \\
+Programmation II & \quad S3, L2 Info \\ \hline
+\end{tabular} \]
+\item \textbf{\textcolor{red}{Maths}}
+\[\begin{tabular}{|l|l|}
+\hline
+ \textbf{Module} & \textbf{Level}  \\
+  \hline 
+Langage mathématique & \quad S1, \text{ Portail Descartes} \\
+Outils mathématiques & \quad S1, \text{ Portail Descartes} \\
+ \hline
+\end{tabular} \]
+
+
+
+
+\end{itemize}
+ \textbf{\textcolor{red}{Connection with my research:}}   Logic, semantics, categories (IMD).
+
+
+\end{overprint}
+
+
+
+
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{ How I Will Do It }
+
+\begin{itemize}
+
+\item \textbf{\textcolor{red}{How I teach}}
+\vspace{0.1cm}
+\begin{itemize}[ label=\textbullet, font=\LARGE \color{blue}]\setlength\itemsep{0.5em}
+\item Constant interaction with students.
+\item Providing examples and emphasizing practical work.
+\item Focus on good coding practices. 
+\item Hybrid teaching (in class/at distance). 
+\item Updating courses material.
+
+
+%\item Exploitation des nouvelles technologies pour améliorer la qualité de l'enseignement (feedback constant).\pause
+\end{itemize}
+\end{itemize}
+
+
+
+\vspace{0.5cm}
+
+\begin{tcolorbox}[title= \textbf{{Ready also for:}}
+]
+
+\begin{itemize}[ label=\textbullet, font=\LARGE \color{blue}]
+\item  Coordinating the french-italian master program in logic  amU/Roma Tre.
+\item Coordinating international students.
+\item Outreach activities (Hippocampe, Forum des Maths...).
+%\item Exploitation des nouvelles technologies pour améliorer la qualité de l'enseignement (feedback constant).\pause
+\end{itemize}
+\end{tcolorbox}
+
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{  Federico Olimpieri  }
+
+\[\noindent\begin{tikzpicture}[overlay,xshift=20pt]
+\node (A) at (-1,0.3) {};
+\node (B) at (2.2,1.7) {\footnotesize \begin{tcolorbox}[colback=green!5!white,colframe=green!75!black, title=Teaching, width=48mm, left=2pt, right=2pt] 200h of \textbf{varied} teaching\\ in CS and maths (Systems, Networks, Algorithms).\vspace{0.2cm}
+
+
+Co-supervisions of CS \textbf{projects}.\vspace{0.2cm}
+
+
+  \end{tcolorbox}};
+\node (C) at (-4, 0.3) {};
+\node (D) at (-1,-2.2)  {\footnotesize \begin{tcolorbox}[colback=red!5!white,colframe=red!75!black, title=Research, width=55mm, height=42mm, left=1pt, right=1pt]  
+\textbf{Postdoc} in Paris, Leeds and Marseille. \textbf{MSCA} in Bologna. \vspace{0.2cm}
+
+Several international \textbf{collaborations} and invited \textbf{seminars}.\vspace{0.2cm}
+
+\textbf{Publications:} \textbf{LICSx2}, \textbf{POPL}, \textbf{TABLEAUX}, \textbf{CSLx2}, \textbf{LMCS}.\vspace{0.2cm}
+
+Co-supervision of a \textbf{PhD student}. 
+\end{tcolorbox}};
+\node (E) at (-2.3,1.7) {\scalebox{0.7}{\parbox{1.05\linewidth}{  
+\begin{tikzpicture}[
+    ce/.style={draw,circle,fill,red, size=0.1cm},
+    se/.style={draw,star,star points=5,star point ratio=0.5,fill=green, minimum size=0.1cm}
+    ]
+
+    \begin{scope}
+\draw \leftset node[,yshift=3mm] {};
+ \node  (C) at (0, 0) { \textbf{Syntax}};
+  \node  (b1) at (0, 1.5) {   };
+      \node  (a1) at (0.1, -1.5) {};
+    \end{scope}
+
+    \begin{scope}[shift={(4.2cm,0cm)}]
+    \draw \leftset node[,yshift=3mm] {};
+   \node  (C) at (0, 0) { \textbf{Semantics}   };
+
+      \node  (b2) at (0, 1.5) { };
+                    \node  (a2) at (0.1, -1.5) {  };
+
+    \end{scope}
+    
+  
+   
+  
+    \draw [->, thick, name="j", bend left] (b1) to node[auto] {  } (b2)  ;
+        \draw [->, thick, name="j", bend left] (a2) to node[auto] {  } (a1)  ;
+\tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[->, thick,>=latex]
+          
+\end{tikzpicture} }}};
+
+ \tikzstyle{estun}=[<->,thick,>=latex]
+ \tikzstyle{estun1}=[purple, ->, thick,>=latex]
+  \tikzstyle{estun2}=[green, ->, thick,>=latex]
+; 
+
+
+
+\end{tikzpicture}\]
+
+
+
+\end{frame}
+
+
+%\begin{frame}%%     2
+%\begin{center}{\fontsize{40}{50}\selectfont Merci!}\end{center}\end{frame}
+
+\end{document}

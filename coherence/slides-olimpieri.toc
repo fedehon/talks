@@ -1,0 +1,5 @@
+\babel@toc {english}{}\relax 
+\beamer@sectionintoc {1}{Introduction}{2}{0}{1}
+\beamer@sectionintoc {2}{Linear Approximation of $ \lambda $-Terms}{3}{0}{2}
+\beamer@sectionintoc {3}{Extracting Quantitative Information}{11}{0}{3}
+\beamer@sectionintoc {4}{Linearizing $ \lambda $-Terms}{16}{0}{4}

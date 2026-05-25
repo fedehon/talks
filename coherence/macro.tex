@@ -1,0 +1,386 @@
+\newcommand{\bigc}{\bigcup_{}^{}}
+\newcommand{\sumi}{\sum_{}^{}}
+\newcommand{\redp}{\rightarrow_{\partial}}
+\newcommand{\br}{\llbracket \rrbracket_{\vec{x}}}
+\newcommand{\cdm}{\cdot_{\mathbb{M}}}
+\newcommand{\cds}{\cdot_{\mathbb{S}}}
+\newcommand{\plm}{ +_{\mathbb{M}}}
+\newcommand{\pls}{ +_{\mathbb{S}}}
+
+%text
+\newcommand*{\ie}{\textit{i.e.}\xspace}
+\newcommand*{\eg}{\textit{e.g.}\xspace}
+\newcommand*{\ih}{\textit{I.H.}\xspace}
+\newcommand*{\etc}{\textit{etc.}\xspace}
+\newcommand*{\vs}{\textit{vs.}\xspace}
+\newcommand*\definitive[1]{\emph{#1}}
+
+
+%symbols
+\newcommand*{\eqdef}{\coloneqq}
+\newcommand*{\recdef}{\Coloneqq}
+\newcommand*{\taylorsym}{\mathcal{T}}
+\newcommand*{\rigidsym}{\mathrm{rig}}
+\newcommand*{\finseqsym}{*}
+\newcommand*{\rulesym}{\mathsf{r}}
+\newcommand*{\lamsym}{\ell}
+\newcommand*{\dersym}{\mathrm{d}}
+\newcommand*{\bsym}{\mathrm{b}}
+\newcommand*{\betav}{\beta_v}
+\newcommand*{\sone}{\sigma_{1}}
+\newcommand*{\stwo}{\sigma_{2}}
+\newcommand*{\sthree}{\sigma_{3}}
+\newcommand*{\sfour}{\sigma_{4}}
+\newcommand*{\LL}{\mathsf{LL}}
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\Dist}{\mathrm{Dist}}
+\newcommand{\CF}[1]{\mathrm{CF}(#1)}
+\newcommand*{\Rel}{\mathrm{Rel}}
+\newcommand*{\Polr}{\mathrm{Polr}}
+%\newcommand*{\Ob}[1]{\mathrm{Obj}(#1)}
+\newcommand*{\Ob}[1]{\mathrm{ob}(#1)}
+\newcommand*{\der}[1]{\mathrm{der}_{#1}}
+\newcommand*{\digg}[1]{\mathrm{dig}_{#1}}
+\newcommand{\Two}{\mathbf{2}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\Mon}{\mathrm{Mon}}
+\newcommand{\SMon}{\mathrm{SMMon}}
+\newcommand{\SCMon}{\mathrm{SCMon}}
+\newcommand{\RMon}{\mathrm{RMon}}
+\newcommand{\MON}{\mathrm{MON}}
+\newcommand{\SMON}{\mathrm{SMMON}}
+\newcommand{\SCMON}{\mathrm{SCMON}}
+\newcommand{\RMON}{\mathrm{RMON}}
+\newcommand{\CAT}{\mathrm{CAT}}
+\newcommand{\MONCOC}{\mathrm{MONCOC}}
+\newcommand*{\pt}[2]{\mathrm{pt}_{#1, #2}}
+\newcommand*{\td}[2]{\mathrm{td}_{#1, #2}}
+\newcommand{\SCoc}{\mathrm{SCoc}}
+\newcommand{\Mpolr}{\mathcal{M}}
+\newcommand*{\MPolr}{\mathrm{MPolr}}
+\newcommand{\MRel}{\mathrm{MRel}}
+\newcommand{\SCat}{\textit{S}\text{-}\mathrm{CatSym}}
+\newcommand{\Cpolr}{\mathcal{C}}
+\newcommand{\Mrel}{M}
+\newcommand{\SDist}{\textit{S}\text{-}\mathrm{Dist}}
+\newcommand*{\psalg}[1]{S\text{-PAlg}_{\bic{#1}}}
+\newcommand*{\alg}[1]{S\text{-Alg}_{\bic{#1}}}
+\newcommand*{\lalg}[1]{S\text{-LAlg}_{\bic{#1}}}
+\newcommand{\Of}{\mathbb{O}_f}
+
+
+
+%sets
+\newcommand*{\N}{\mathbb N}
+\newcommand*{\Q}{\mathbb Q}
+\newcommand*\vectors[2][\Q^+]{#1\langle #2\rangle}
+\newcommand*\sums[1]{\N[#1]}
+\newcommand*\ndTerms{\Lambda_\oplus}
+\newcommand*\resTerms{\Delta_\oplus}
+\newcommand*\resMonomials{\resTerms^\oc}
+\newcommand*\resExprs{\resTerms^{(\oc)}}
+\newcommand*\resTermSums{\sums{\resTerms}}
+\newcommand*\resMonomialSums{\sums{\resMonomials}}
+\newcommand*\resExprSums{\sums{\resExprs}}
+\newcommand*\resTermVectors{\vectors{\resTerms}}
+\newcommand*\resMonomialVectors{\vectors{\resMonomials}}
+\newcommand*\resExprVectors{\vectors{\resExprs}}
+\newcommand*\rigidTerms{D}
+\newcommand*\rigidMonomials{\rigidTerms^\oc}
+\newcommand*\rigidExprs{\rigidTerms^{(\oc)}}
+
+\newcommand*{\VarSet}{\mathcal{V}}
+\newcommand*\bangTerms{\Lambda}
+\newcommand*\polTerms{\Epsilon}
+\newcommand*\prigidTerms{D^{+}_{\oc}}
+\newcommand{\ctxSet}{\bangTerms_\ctx}
+\newcommand{\gctxSet}{\bangTerms_\gctx}
+\newcommand{\boxSet}{\bangTerms_\oc}
+\newcommand*{\setone}{X}
+\newcommand*{\settwo}{Y}
+\newcommand*{\setthree}{Z}
+\newcommand*{\prone}{\mathcal{X}}
+\newcommand*{\prtwo}{\mathcal{Y}}
+\newcommand*{\prthree}{\mathcal{Z}}
+\newcommand*\spolT{\Xi}
+
+\newcommand*{\D}{\mathbb D}
+\newcommand*{\vD}{\vec{\D}}
+
+
+\newcommand*\subst[3]{ #1 \sub{#3}{#2}}
+\newcommand*\subtt[3]{ #1 \subl{#3}{#2}}
+\newcommand*\substp[4]{ #1 \subp{#3}{#2}{#4}}
+\newcommand*{\sub}[2]{\{#1/#2\}}
+\newcommand*{\subp}[3]{[#1/#2]_{#3}}
+\newcommand*{\subl}[2]{[#1/#2]}
+
+% substitution with optional argument for \big, \bigg, etc.
+\newcommand*\vsubst[4][]{#2 #1[#4/#3 #1]}
+% n-linear (non rigid) substitution
+\newcommand*\nsubst[3]{\partial_{#2} #1\cdot #3}
+
+%functions
+\newcommand*{\finseq}[1]{#1^\finseqsym}
+\newcommand*{\rexp}[1]{\taylorsym_{\rigidsym}(#1)}
+\newcommand*{\NF}[1]{\mathsf{nf}(#1)}
+\newcommand*{\Hr}[1]{H_{r}(#1)}
+\newcommand*{\fv}[1]{\mathsf{fv}(#1)}
+\newcommand*{\occ}[2]{|#1|_{#2}}
+%\newcommand*\length[1]{\lvert #1\rvert}
+\newcommand*{\length}[1]{\mathsf{len}(#1)}
+\newcommand*{\NFS}[1]{\mathsf{nf_{\sigma}}(#1)}
+\newcommand*{\sem}[2]{ \llbracket #2 \rrbracket_{#1}}
+\newcommand*{\semr}[2]{ \llparenthesis #2 \rrparenthesis_{#1}}
+\newcommand*{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\multfin}[1]{\mathcal{M}_\mathrm{f}(#1)}
+\newcommand{\powerset}[1]{\mathcal{P}(#1)}
+\newcommand*{\Tay}[1]{\mathcal{T}(#1)}
+\newcommand*{\rg}[1]{\text{rg}(#1)}
+\newcommand*{\supp}[1]{\text{supp}(#1)}
+\newcommand*{\morph}[1]{\text{mrp}(#1)}
+\newcommand*{\derv}[1]{\text{derv}(#1)}
+\newcommand*{\source}[1]{\mathsf{source}(#1)}
+\newcommand*{\point}[1]{\text{point}(#1)}
+\newcommand*{\cre}[1]{\text{cr}(#1)}
+\newcommand*{\rep}[1]{\text{r}(#1)}
+\newcommand*{\size}[1]{\text{s}\left(#1\right)}
+\newcommand*{\ocu}[2]{\text{occ}_{#1}\left(#2\right)}
+\newcommand*{\stm}[1]{\text{sm}(#1)}
+\newcommand*{\targ}[1]{\mathsf{trg}(#1)}
+\newcommand*{\lva}[1]{\text{lv}(#1)}
+\newcommand*{\term}[1]{\text{term}(#1)}
+\newcommand*{\tlength}[1]{\mathsf{tlen}(#1)}
+\newcommand*{\extD}[2]{({S #1}^{#2})^{\star}}
+\newcommand*{\etal}[1]{\mathsf{\eta} (#1)}
+\newcommand*{\tayexp}[1]{{#1}^*}
+\newcommand*{\taysup}[1]{\taylorsym(#1)}
+\newcommand*\softify[2][]{#1\lVert{#2}#1\rVert}
+\newcommand*\linj[1]{#1\oplus\mathord\bullet}
+\newcommand*\rinj[1]{\mathord\bullet\oplus#1}
+\newcommand*\lact[3][]{#1[ #2#1] #3}
+\newcommand*{\eBTs}{\mathcal N}
+\newcommand*{\eBT}[1]{\eBTs(#1)}
+\newcommand*{\BT}[1]{BT(#1)}
+\newcommand*{\BTn}[2]{BT_{#1}(#2)}
+\newcommand*{\subis}[4]{\mathsf{sub}^{#1,#2,#3, #4}}
+
+
+
+
+%constructors
+%\newcommand*{\der}[1]{\mathrm{der}(#1)}
+%\newcommand*{\digg}[1]{\mathrm{digg}(#1)}
+\newcommand*{\bang}[1]{#1^\oc}
+\newcommand*{\seq}[1]{\langle #1 \rangle}
+\newcommand*{\multi}[1]{[ #1 ]}
+\newcommand*{\seqdots}[3]{\seq{#1_{#2}, \dots, #1_{#3} } }
+\newcommand*{\tensd}[3]{  \left( #1_{#2} \otimes \cdots \otimes #1_{#3}     \right)      }
+
+\newcommand*{\seqdotsred}[4]{\seq{(\lambda x. #1_{#3})#2_{#3}, \dots, (\lambda x. #1_{#4})#2_{#4} } }
+\newcommand*{\multidots}[3]{\multi{#1_{#2}, \dots, #1_{#3} } }
+\newcommand*{\btype}[6]{\hypo{#1} \ellipsis{}{ #2 : #3 : #4 \vdash #5 : #6 }\delims{\left(}{\right)_{i=1}^{k}} }
+\newcommand*{\type}[5]{\hypo{\pi_1}\ellipsis{}{ #1 : \tyf{#2} : #3 \vdash #4 : #5 }}
+\newcommand*{\meta}[3]{ {#1} / {#2^{#3}} }
+\newcommand*{\thespc}[4]{ #1 \vdash_{{#2} : {#3}}^{#4} \seq{\eta, \ptm} }
+\newcommand*{\thesp}[6]{ #1 \vdash_{{#2} : {#3}}^{#4} \seq{#5, #6} }
+\newcommand*{\multit}[2]{\circledast^{#1}_{#2}}
+\newcommand*{\spoint}[3]{ \Omega_{#1}(#2, #3)      }
+\newcommand*{\sder}[3]{ \text{TD}_{#1}(#2, #3)      }
+
+\newcommand*\sni{\mathchoice%
+  {\raisebox{-2pt}{\rotatebox{45}{$\displaystyle\ni$}}}
+  {\raisebox{-2pt}{\rotatebox{45}{$\ni$}}}
+  {\raisebox{-1pt}{\rotatebox{45}{$\scriptstyle\ni$}}}
+  {\raisebox{-1pt}{\rotatebox{45}{$\scriptscriptstyle\ni$}}}
+}
+\newcommand*{\iel}[3]{ #1^{\sni{#2}_{#3}}     }
+\newcommand*{\miel}[3]{ #1^{#2_{#3}}     }
+\newcommand*{\repr}[3]{\mathsf{RP}(#1)(#2, #3)}
+
+
+\newcommand*{\btypet}[5]{\hypo{#1} \ellipsis{}{ #2 \vdash #3 : #4 }\delims{\left(}{\right)_{ #5 =1}^{k}} }
+\newcommand*{\typet}[6]{\hypo{#6}\ellipsis{}{ #1 : \tyf{#2} : #3 \vdash #4 : #5 }}
+
+\newcommand*{\tmorp}[7]{\hypo{#1 : #2 : #3 \to \bigotimes_{#4 = 0}^{#5} #6_{#4} :  \bigotimes_{#4 = 0}^{#5} #7_{#4} } }
+
+
+\newcommand*{\varder}[5]{\begin{prooftree} \hypo{ #1_1 : \vec{#2}_1 \to \seq{}, \dots, #1_i = \seq{#5_i, #1} : \vec{#2}_i \to \seq{#3}, \dots, #1_n : \vec{#2}_n \to \seq{} } \infer1{\vec{#4}_1 : \tyf{#1_1} : \vec{#2}_1, \dots, \vec{#4}_i : \tyf{#1_i} : \vec{#2}_i, \dots, \vec{#4}_n : \tyf{#1_n} : \vec{#2}_n \vdash #4_{i, #5_i(1)}  : #3}\end{prooftree} }
+
+\newcommand*{\lvar}[6]{\begin{prooftree} \hypo{ #1_1 : \vec{#2}_1 \to \seq{}, \dots, \seq{#6} \circ  #1_i = \seq{#5_i, #6 \circ #1} : \vec{#2}_i \to \seq{#3}, \dots, #1_n : \vec{#2}_n \to \seq{} } \infer1{\vec{#4}_1 : \tyf{#1_1} : \vec{#2}_1, \dots, \vec{#4}_i : \tyf{\seq{#6} \circ  #1_i} : \vec{#2}_i, \dots, \vec{#4}_n : \tyf{#1_n} : \vec{#2}_n \vdash #4_{i, #5_i(1)}  : #3}\end{prooftree} }
+
+\newcommand*{\rvar}[6]{\begin{prooftree} \hypo{ #1_1 \circ #6_1 : \vec{#2}_1 \to \seq{}, \dots, #1_i \circ #6_i = \seq{\beta_i \circ #5_i, \seq{#1}  \circ (\vec{#6}_i \{ #5_i \})} : \vec{#2}_i \to \seq{#3}, \dots, #1_n \circ #6_n : \vec{#2}_n \to \seq{} } \infer1{\vec{#4}_1 : \tyf{#1_1 \circ #6_1} : \vec{#2}_1, \dots, \vec{#4}_i : \tyf{#1_i \circ #6_i} : \vec{#2}_i, \dots, \vec{#4}_n : \tyf{#1_n \circ #6_n} : \vec{#2}_n \vdash #4_{i,(\beta_i \circ #5_i)(1)}  : #3}\end{prooftree} }
+
+\newcommand*{\abder}[9]{\begin{prooftree} \hypo{#1}\ellipsis{}{ #2 \oplus \seq{ \vec{#3} } : \tyf{ #4 \oplus \seq{#5}} :  #6 \oplus \seq{ #7} \vdash #8 : #9}  \infer1{ #2 : \tyf{#4} : #6 \vdash \la{\vec{#3} : \tyf{#5}}   #8 : #6 \Rightarrow #9}  \end{prooftree} }
+
+
+\newcommand*{\prooft}[1]{\begin{prooftree} #1  \end{prooftree} }
+
+\newcommand*{\polt}[3]{ \text{PT}_{#1}(#2, #3) }
+\newcommand*{\polty}[1]{ \text{PT}(#1) }
+\newcommand*{\reS}[4]{ \rexp{#4}_{std}^{#1} (#2, #3) }
+
+\newcommand*{\repP}[1]{ \text{TD}(#1) }
+
+
+\newcommand*{\rhnf}{\lambda x_1 \dots \lambda x_m . \rappl{\cdots \rappl{x}{\bar{q_1}\cdots}} { \bar{q_n}}}
+
+\newcommand*{\rhred}{\lambda x_1 \dots \lambda x_m . \rappl{\cdots \rappl{\rappl{\lambda x. p}{\bar{q_0}}}{\bar{q_1}\cdots}} { \bar{q_n}}}
+
+
+\newcommand*{\tope}{\to_{\partial \epsilon}}
+
+
+
+
+
+%\newcommand*{\applder}[14]{\begin{prooftree}\type{#1}{#2}{#3}{#4}{#11 \Rightarrow #5}\btype{#6}{#7}{#8}{#9}{#10}{#11}\hypo{ #12 : #13 :  #14 \to #1 \otimes #6 : #3 \otimes #4  }\infer3[]{ #12 : \tyf{(#2 \otimes #3) \circ #12} : #14 \vdash (\appl{#4}{#10})^{#12} : #5}\end{prooftree} }
+
+
+
+%\newcommand*{\rappl}[3][]{#1\langle #2#1\rangle #3}
+\newcommand*\resappl[3][]{#1\langle #2#1\rangle #3}
+\newcommand*\rappl[2]{#1 #2}
+\newcommand*\appl[2]{#1 #2}
+\newcommand*{\la}[1]{\lambda #1.}
+\newcommand*\cons{\dblcolon}
+\newcommand*{\todi}{\nrightarrow}
+
+%contexts
+\newcommand*{\hole}[1]{[#1]}
+\newcommand*{\ctxhole}{\hole{\cdot}}
+\newcommand*{\ctx}{\mathtt{C}}
+\newcommand*{\ctxtwo}{\mathtt{C}'}
+\newcommand*{\gctx}{\mathtt{G}}
+\newcommand*{\gctxtwo}{\mathtt{G}'}
+\newcommand*{\ctxp}[1]{\ctx\hole{#1}}
+\newcommand*{\ctxtwop}[1]{\ctxtwo\hole{#1}}
+\newcommand*{\gctxp}[1]{\gctx\hole{#1}}
+\newcommand*{\gctxtwop}[1]{\gctxtwo\hole{#1}}
+
+%terms
+\newcommand*{\Tm}{M}
+\newcommand*{\Tmtwo}{N}
+\newcommand*{\Tmthree}{Q}
+\newcommand*{\Tmfour}{P}
+\newcommand*{\ptm}{p}
+\newcommand*{\ptmtwo}{q}
+\newcommand*{\ptmthree}{m}
+\newcommand*{\ptmfour}{n}
+
+
+%resource terms
+\newcommand{\emptyseq}{\seq{\,}}
+\newcommand*{\tm}{s}
+\newcommand*{\tmtwo}{t}
+\newcommand*{\tmthree}{u}
+\newcommand*{\tmfour}{r}
+\newcommand*{\tmseq}{\vec{\tm}}
+\newcommand*{\tmseqtwo}{\vec{\tmtwo}}
+\newcommand*{\tmseqthree}{\vec{\tmthree}}
+\newcommand*{\zero}{\mathbf{0}}
+\newcommand*{\morpCone}{\eta}
+\newcommand*{\morpCtwo}{\theta}
+
+%\reductions
+\newcommand*{\toss}{\to_{\stwo} }
+\newcommand*{\tossss}{\to_{\sfour} }
+\newcommand*{\tosss}{\to_{\sthree} }
+\newcommand*{\tos}{\to_{\sone} }
+\newcommand*{\torule}{\to_\rulesym}
+\newcommand*{\tol}{\to_\lamsym}
+\newcommand*{\tod}{\to_\dersym}
+\newcommand*{\tob}{\to_\bsym}
+\newcommand*{\tosigma}{\to_\sigma}
+\newcommand*{\tobs}{\to_{\bsym \sigma}}
+\newcommand*{\tobeta}{\to_\beta}
+\newcommand*{\tobetav}{\to_\betav}
+\newcommand*{\rootrule}{\mapsto_\rulesym}
+\newcommand*{\rootl}{\mapsto_\lamsym}
+\newcommand*{\rootd}{\mapsto_\dersym}
+\newcommand*{\rootb}{\mapsto_\bsym}
+\newcommand*{\rootbeta}{\mapsto_\beta}
+\newcommand*{\rootbetav}{\mapsto_\betav}
+\newcommand*{\rootbs}{\mapsto_{\bsym\sigma} }
+\newcommand*{\rootsigma}{\mapsto_{\sigma} }
+\newcommand*{\rootss}{\mapsto_{\stwo} }
+\newcommand*{\rootssss}{\mapsto_{\sfour} }
+\newcommand*{\rootsss}{\mapsto_{\sthree} }
+\newcommand*{\roots}{\mapsto_{\sone} }
+\newcommand*{\gto}[1]{\to_{\g{#1}}}
+\newcommand*{\gtorule}{\gto{\rulesym}}
+\newcommand*{\gtol}{\gto{\lamsym}}
+\newcommand*{\gtod}{\gto{\dersym}}
+\newcommand*{\gtob}{\gto{\bsym}}
+\newcommand*{\gtobeta}{\gto{\beta}}
+\newcommand*{\gtobetav}{\gto{\betav}}
+\newcommand*{\gtoss}{\gto{{\stwo}} }
+\newcommand*{\gtossss}{\gto{{\sfour}} }
+\newcommand*{\gtosss}{\gto{{\sthree}} }
+\newcommand*{\gtos}{\gto{{\sone}} }
+\newcommand*{\gtosigma}{\gto{\sigma} }
+\newcommand*{\tone}{\tobs^{\neg e}}
+
+%\type
+\newcommand*{\toty}{\multimap}
+\newcommand*{\ty}{a}
+\newcommand*{\tyr}{o}
+\newcommand*{\tyl}{\vec{a}}
+\newcommand*{\tym}{\bar{o}}
+\newcommand*{\tytwo}{b}
+\newcommand*{\tythree}{c}
+\newcommand*{\contR}{\Delta}
+\newcommand*{\tyf}[1]{\textcolor{red}{#1}}
+\newcommand*{\tyb}[1]{\textcolor{blue}{#1}}
+
+
+
+%distributors
+\newcommand*{\todis}{\nrightarrow}
+
+
+
+
+
+\newcommand*\bs{ \bsym \sigma }
+
+\newcommand*{\bic}[1]{\mathcal{#1}}
+
+
+
+\newcommand*{\PsA}[2]{$S$-$PsAlg (#1,#2) $}
+
+
+\makeatletter
+\newcommand*{\doublerightarrow}[2]{\mathrel{
+  \settowidth{\@tempdima}{$\scriptstyle#1$}
+  \settowidth{\@tempdimb}{$\scriptstyle#2$}
+  \ifdim\@tempdimb>\@tempdima \@tempdima=\@tempdimb\fi
+  \mathop{\vcenter{
+    \offinterlineskip\ialign{\hbox to\dimexpr\@tempdima+1em{##}\cr
+    \rightarrowfill\cr\noalign{\kern.5ex}
+    \rightarrowfill\cr}}}\limits^{\!#1}_{\!#2}}}
+\newcommand*{\triplerightarrow}[1]{\mathrel{
+  \settowidth{\@tempdima}{$\scriptstyle#1$}
+  \mathop{\vcenter{
+    \offinterlineskip\ialign{\hbox to\dimexpr\@tempdima+1em{##}\cr
+    \rightarrowfill\cr\noalign{\kern.5ex}
+    \rightarrowfill\cr\noalign{\kern.5ex}
+    \rightarrowfill\cr}}}\limits^{\!#1}}}
+\newcommand{\colim@}[2]{\vtop{\m@th\ialign{##\cr
+    \hfil$#1\operator@font lim$\hfil\cr
+    \noalign{\nointerlineskip\kern1.5\ex@}#2\cr
+    \noalign{\nointerlineskip\kern-\ex@}\cr}}}
+\newcommand{\colim}{%
+  \mathop{\mathpalette\colim@{\rightarrowfill@\textstyle}}\nmlimits@
+}
+\makeatother
+
+

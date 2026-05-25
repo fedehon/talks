@@ -1,0 +1,1088 @@
+\documentclass[aspectratio=169, dvipsnames,table,xcdraw]{beamer}
+
+\usepackage{beamerthemeshadow}
+\setbeamercovered{transparent}
+\usepackage{xcolor}
+\usepackage[english]{babel}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usetheme{Dresden}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{changepage}
+\usepackage{enumitem}
+\usepackage{forest}
+\usepackage[autoplay, loop]{animate}
+\makeatletter
+
+\setbeamertemplate{footline}{%
+\hfill            \insertframenumber{} / \inserttotalframenumber\hspace*{1ex}
+    }
+
+\makeatother
+\definecolor{blue}{RGB}{51,131,255}
+\definecolor{light-gray}{gray}{0.95}
+
+\setbeamercolor{alerted text}{fg=black}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{block body}{bg=normal text.bg!10! light-gray}
+\setbeamercolor{block title alerted}{use={normal text,alerted text},fg=alerted text.fg!75!normal text.fg,bg=normal text.bg!75!black}
+\setbeamercolor{block title}{bg=MidnightBlue}
+
+\setbeamercolor{fine separation line}{}
+\setbeamercolor{frametitle}{bg=MidnightBlue!90, fg=brown}
+\setbeamercolor{item projected}{fg=black}
+\setbeamercolor{separation line}{}
+\setbeamercolor{sidebar}{bg=red}
+\setbeamercolor{sidebar}{parent=palette primary}
+\setbeamercolor{structure}{bg=black, fg=MidnightBlue}
+\setbeamercolor{subsection in sidebar}{fg=brown}
+\setbeamercolor{subsection in sidebar shaded}{fg=grey}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{titlelike}{fg=white}
+\setbeamercolor{emph}{fg=BrickRed}
+\renewcommand<>{\emph}[1]{%
+  {\usebeamercolor[fg]{emph}\only#2{\itshape}#1}%
+}
+
+
+%\setbeamercolor{background canvas}{bg=black}
+%\setbeamercolor{normal text}{fg=white}
+
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamercolor{frametitle}{fg=white}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle}{  \begin{beamercolorbox}[sep=0.1cm,ht=1.7em,wd=\paperwidth]{frametitle}
+\insertframetitle 
+
+         \end{beamercolorbox}
+}
+
+
+
+\usepackage[utf8]{inputenc} 
+\usepackage{mathtools}
+\usepackage{amsmath}
+% inference trees
+\usepackage{ebproof}
+\usepackage[autostyle]{csquotes}
+%\usepackage{colortbl}
+% better bibliography
+\usepackage[doi=false]{biblatex}
+\addbibresource{thesis.bib}
+\newcommand*{\citehere}[1]{{\footnotesize\fullcite{#1}}}
+
+% fonts & symbols
+\usepackage[T1]{fontenc} 
+\usepackage{lmodern} 
+\usepackage{amssymb} 
+\usepackage{stmaryrd} 
+\usepackage{cmll}
+% tikz
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{tkz-graph}
+\usepackage{quiver}
+\usetikzlibrary{matrix,arrows,decorations.markings,decorations.pathmorphing,shapes.callouts, shapes.geometric}
+\tikzset{
+  onslide/.code args={#1}{%
+    \alt<#1>{}{\pgfkeysalso{transparent}}%
+  },
+  only/.code args={<#1>#2}{%
+    \only<#1>{\pgfkeysalso{#2}}%
+  },
+  alt/.code args={<#1>#2#3}{%
+    \only<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}%
+  },
+  temporal/.code args={<#1>#2#3#4}{%
+    \temporal<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}{\pgfkeysalso{#4}}%
+  },
+}
+
+% theorems
+\usepackage{amsthm}
+\tcbuselibrary{skins} 
+\newtheorem{thm}{Theorem}[subsection]
+
+
+% todonotes
+\usepackage[textsize=footnotesize]{todonotes}
+\newcommand\LV[1]{\todo[fancyline,color=yellow!20!white]{L: #1}}
+\newcommand\FO[1]{\todo[fancyline,color=cyan!25!white]{F: #1}}
+\newcommand\tikzmark[1]{%
+  \tikz[remember picture,overlay]\node (#1) {};%
+}
+
+\DeclareSymbolFont{extraup}{U}{zavm}{m}{n}
+\DeclareMathSymbol{\varheart}{\mathalpha}{extraup}{86}
+
+\newcommand\Connect[3][]{%
+\tikz[remember picture,overlay]
+  \draw[->,red,>=latex,#1] (#2.north east) -- ( $ (#3.north west) + (-20pt,0) $ );%
+}
+
+\def\leftset{(0,0) circle(1.5cm)}
+\def\rightset{(0:2.5cm) circle(1.5cm)}
+\def\belset{(-2:1) circle(1.5cm)}
+
+%
+% paper-specific notations
+%
+\tikzstyle{b} = [rectangle, draw, fill=blue!20, node distance=2cm, text width=10em, text centered, rounded corners, minimum height=2em, thick]
+
+\newcommand*{\toes}{\rightsquigarrow}
+\definecolor{lightgreen}{rgb}{0.88, 1.0, 0.88}
+\definecolor{lightred}{rgb}{1.0, 0.88, 0.88}
+
+
+\definecolor{emacsbg}{rgb}{0,0,0}
+\definecolor{emacsfg}{rgb}{0.9,0.9,0.9}
+\definecolor{emacsstring}{rgb}{1,0.43,0}
+\definecolor{emacscomment}{rgb}{0.5,0.5,0.5}
+\definecolor{emacskeyword}{rgb}{0.68,0.26,1}
+\definecolor{emacstype}{rgb}{0.34,0.7,1}
+
+% Compact listings style
+\lstdefinestyle{emacscompact}{
+    basicstyle=\small\ttfamily\color{emacsfg},
+    backgroundcolor=\color{emacsbg},
+    keywordstyle=\color{emacskeyword},
+    commentstyle=\color{emacscomment},
+    stringstyle=\color{emacsstring},
+    showstringspaces=false,
+    tabsize=2,
+    breaklines=true,
+    frame=none
+}
+
+\lstdefinelanguage{JavaScript}{
+  keywords={function, return, if, throw, else},
+  morecomment=[l]{//},
+  stringstyle=\color{emacsstring}
+}
+
+\lstdefinelanguage{TypeScript}{
+  keywords={function, return, if, throw, else},
+  morecomment=[l]{//},
+  ndkeywords={number},
+  ndkeywordstyle=\color{emacstype},
+  stringstyle=\color{emacsstring}
+}
+
+
+\AtBeginSubsection[]{
+  \frame<beamer>{ 
+    \frametitle{Outline}   
+
+\tableofcontents[currentsection,currentsubsection,sectionstyle=show/hide,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/show/shaded/shaded]}
+}
+
+
+\input{macro}
+
+
+\title{Coherence-By-Normalization for Linear Multicategories}
+\author{Federico Olimpieri}
+\date{04/05/2025}
+
+
+
+\begin{document}
+
+\frame{
+  \titlepage}
+
+\AtBeginSection[]
+{
+ \begin{frame} \frametitle{Summary}
+   \tableofcontents[currentsection]\end{frame}
+ }
+  \section{Introduction}
+
+
+\begin{frame}[fragile]
+
+
+
+
+\frametitle{ Lambek's Idea: Categories as Deductive Systems  }
+
+\begin{columns}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Category Theory, colframe=green!50!black]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+
+\begin{itemize}
+  \item \textbf{Objects} $ A, B, C \dots$ 
+  \item \textbf{Morphisms} $ \begin{tikzcd}[ampersand replacement=\&]
+	A \& B
+	\arrow["f", from=1-1, to=1-2]
+\end{tikzcd} $
+  \item \textbf{Identities} $ \begin{tikzcd}[ampersand replacement=\&]
+	A \& A
+	\arrow["\mathsf{Id}_A", from=1-1, to=1-2]
+\end{tikzcd}$
+  \item \textbf{Composition} 
+   \[ \begin{tikzcd}[ampersand replacement=\&]
+	A \& B \\
+	\& C
+	\arrow["{\mathsf{id}_A}"{pos=0.7}, shift right, from=1-1, to=1-1, loop, in=100, out=170, distance=5mm]
+	\arrow["f", from=1-1, to=1-2]
+	\arrow["{g \circ f}"', from=1-1, to=2-2]
+	\arrow["{\mathsf{id}_B}", from=1-2, to=1-2, loop, in=10, out=80, distance=5mm]
+	\arrow["g", from=1-2, to=2-2]
+	\arrow["{\mathsf{id}_c}", from=2-2, to=2-2, loop, in=280, out=350, distance=5mm]
+\end{tikzcd} \]
+\end{itemize}
+\begin{center}
+
+\vspace{0.2cm}
+
+
+
+\end{center}  
+ \end{minipage}}
+    \end{column}
+
+    \only<2->{
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Proof Theory, colframe=red!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\linewidth}
+\footnotesize
+
+\begin{center}
+ \begin{itemize}
+  \item \textbf{Formulae} $ A,B,C \dots$
+  \item \textbf{Proofs} \qquad \ $  \begin{prooftree}
+       \hypo{\pi} 
+       \infer1{ A \vdash B    }
+  \end{prooftree}  $
+  \item \textbf{Axioms} \qquad $  \begin{prooftree}
+    \infer0{ A \vdash A  }
+  \end{prooftree} $
+  \item \textbf{Cut rule}
+  \[ \]
+  \[       \begin{prooftree}
+    \hypo{A \vdash B} \hypo{B \vdash C}
+    \infer2[$ \mathsf{cut}$]{ A \vdash C }
+  \end{prooftree}               \]
+ \end{itemize}
+ \begin{tcolorbox}
+  \emph{Associativity} and \emph{identity} laws: \\quotient proofs up to \emph{cut-elimination}.
+ \end{tcolorbox}
+\end{center}      
+  \end{minipage}}
+    \end{column}}
+\end{columns}   
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Sequent Calculi \textit{vs} Natural Deduction Style}
+
+  Two approaches to proof systems (Gentzen): 
+
+ 
+ \begin{center}
+\begin{tabular}{|>{\columncolor{lightgreen}}p{0.45\textwidth}|>{\columncolor{lightred}}p{0.45\textwidth}|}
+\hline
+% First column (green)
+\begin{center}
+\textbf{Sequent Calculus}
+\begin{gather*}
+   \begin{prooftree}
+    \hypo{\Gamma \vdash A}\hypo{\Gamma, A \vdash B}
+    \infer2{ \Gamma \vdash B}
+   \end{prooftree} \\[0.5cm]
+   \begin{prooftree}
+    \hypo{\Gamma, A \vdash B}
+    \infer1[$ \mathsf{right}$]{\Gamma \vdash A \Rightarrow B}
+   \end{prooftree} \\[0.5cm]
+   \begin{prooftree}
+    \hypo{\Gamma \vdash  A     }\hypo{ \Gamma, B \vdash C
+    }
+    \infer2[$ \mathsf{left}$]{ \Gamma, A \Rightarrow B \vdash C }
+   \end{prooftree}
+\end{gather*}
+\end{center}
+\vspace{0.2cm}
+
+
+& 
+% Second column (red)
+\begin{center}
+\textbf{Natural Deduction}
+\begin{gather*}
+     \text{ Cut derivable: substitution operation  } \\[0.5cm]
+     \begin{prooftree}
+      \hypo{\Gamma, A \vdash B}
+      \infer1[$\mathsf{intro} $]{\Gamma \vdash A \Rightarrow B}
+     \end{prooftree} \\[0.5cm]
+     \begin{prooftree}
+      \hypo{\Gamma \vdash A \Rightarrow B}\hypo{\Gamma \vdash A}
+      \infer2[$ \mathsf{elim}$]{ \Gamma \vdash B }
+     \end{prooftree}
+\end{gather*}
+\end{center}
+\vspace{0.2cm}
+
+ \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Curry-Howard Correspondence}
+
+  \begin{center}
+\begin{tabular}{|>{\columncolor{lightgreen}}p{0.45\textwidth}|>{\columncolor{lightred}}p{0.45\textwidth}|}
+\hline
+% First column (green)
+\begin{center}
+\textbf{ Natural Deduction}
+\[    A := o \mid A\Rightarrow B \] \[ \Gamma = A_1,\dots, A_n      \]
+\[\begin{prooftree}
+  \infer0{ \Gamma, A, \Gamma' \vdash A  }
+\end{prooftree}
+\] \[\begin{prooftree}
+  \hypo{\Gamma, A \vdash B}
+  \infer1{ \Gamma \vdash A \Rightarrow B }
+\end{prooftree}\]
+\[ \]
+\[ \begin{prooftree}
+  \hypo{\Gamma \vdash A \Rightarrow B} \hypo{\Gamma \vdash A}
+  \infer2{\Gamma \vdash B}
+\end{prooftree}  \]
+\end{center}
+\vspace{0.2cm}
+
+
+& 
+% Second column (red)
+\begin{center}
+\textbf{ (Linear) $ \lambda$-Calculus}
+\end{center}
+\vspace{0.2cm}
+\[    A := o \mid A\Rightarrow B \] \[ \Gamma = \tyf{x_1 } : A_1,\dots, \tyf{x_n } :  A_n      \]
+\[\begin{prooftree}
+  \infer0{ \Gamma, x : A, \Gamma' \vdash \tyf{x } : A }
+\end{prooftree}
+\] \[
+\begin{prooftree}
+  \hypo{\Gamma, A \vdash \tyf{M } : B}
+  \infer1{ \Gamma \vdash \tyf{\la{x^A} M} : A \Rightarrow B }
+\end{prooftree}\]
+\[ \]
+\[ \begin{prooftree}
+  \hypo{\Gamma \vdash \tyf{M} : A \Rightarrow B} \hypo{\Gamma \vdash \tyf{N} : A}
+  \infer2{\Gamma \vdash \tyf{MN} : B}
+\end{prooftree}  \]
+ \\
+\hline
+\end{tabular}
+\end{center}
+
+\[  \Gamma, \tyf{x} : A \vdash \tyf{M} : B \qquad \Gamma \vdash \tyf{N} : A \qquad \mapsto \qquad \Gamma \vdash \tyf{\subst{M}{x}{N}} : B  \]
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Proof-Theoretic Coherence}
+
+\begin{tcolorbox}
+  Free categories with structure can be presented by \emph{type systems}: 
+  \[         \begin{tikzcd}[ampersand replacement=\&]
+	X \& {\Lambda(X)} \\
+	\& A
+	\arrow["{\eta_X}", from=1-1, to=1-2]
+	\arrow["f"', from=1-1, to=2-2]
+	\arrow[dotted, from=1-2, to=2-2]
+\end{tikzcd}       \]
+\end{tcolorbox}
+\pause
+The category $ \Lambda (X)$: 
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+  \item Objects are given by \emph{types}, freely generated on $ X$.
+  \item Morphsisms are \emph{terms} up to an appropriate decidable congruence ($ \beta$ and $ \eta$ laws). \pause
+  \item Rephrasing of \emph{coherence}: to structural morphisms are equal iff the corresponding terms are congruent.
+\end{itemize}
+
+\vspace{0.3cm}
+
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{An Established Tradition}
+  \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+  \item Starting point of an algebraic understanding of proof systems/term calculi. \pause
+  \item Mathematical definition of \emph{denotational semantics}. \pause
+  \item Inspiration for Kelly and McLane proof of coherence for closed categories~\cite{KM}. \pause
+  \item Since then, this method has been exploited to present many structures.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{What About Contexts?}
+
+  Existence of a cartesian product $ A \with B $ (monoidal in more general settings). 
+  
+  However
+\only<1>{
+\[    x_1 : A_1,\dots, x_n : A_n \vdash M : B \qquad \neq   \qquad               x : (A_1 \with \cdots \with A_n) \vdash M : B                            \]}
+
+\only<2->{       \[\begin{tikzcd}[ampersand replacement=\&]
+	{A \times B} \& {A\otimes B} \\
+	\& C
+	\arrow[from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-2]
+	\arrow[dotted, from=1-2, to=2-2]
+\end{tikzcd}\]       }
+
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Colored Operads: Taking Contexts Seriously}
+
+\begin{tcolorbox}
+   Given a set $ X$, $X^\ast $ is the set of finite sequences on $ X$. Given $ \Gamma, \Delta \in X^\ast$.
+\end{tcolorbox}
+
+ \pause 
+  \begin{tcolorbox}[title=Colored Operads (aka Multicategories)]
+    \begin{itemize}
+      \item A collection of \emph{objects} $ \mathcal{M}_0$.
+      \uncover<2->{
+      \item A Collection of \emph{(multi)morphisms} $ \mathcal{M}(\Gamma; B) $ for $ \Gamma \in \mathcal{M}_0^\ast, B \in \mathcal{M}_0$. }\uncover<3->{
+      \item An \emph{identity} $ \mathsf{Id}_{\ty} \in \mathcal{M}(\ty; \ty) $ for $  \ty \in \mathcal{M}_0$.} 
+     \uncover<4->{ \item \emph{Composition}:
+     \[  - \circ (-) \ :  \   \mathcal{M}(A_1,\dots, A_n) \times \prod_{i=1}^k \mathcal{M}(\Gamma_i, A_i) \ \to \ \mathcal{M}(\Gamma_1, \dots, \Gamma_n ; B)     \]
+     \[(f,(g_1,\dots,g_n)) \quad \mapsto \quad f \circ (g_1,\dots, g_n)                   \]
+     }
+    \end{itemize}
+  \end{tcolorbox}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Free Symmetric Strict Monoidal Categories}
+
+ Let $ [k] = \{1,\dots, k \}$. Given a category $ A$, we define $ \mathsf{Sym}(A)$:
+
+  \vspace{0.5cm}
+
+  \begin{tcolorbox}[title=Free Symmetric Strict Monoidal Category on A, colback=red!5!white,colframe=red!75!black]
+    \begin{itemize}
+      \item \emph{Objects} are sequences in $ \Ob{A}^\ast $.
+      \item \emph{Morphsisms} are freely generated: 
+       \begin{gather*}    \begin{prooftree}
+         \hypo{  \tyf{\sigma} : [k] \to [k]                     }\hypo{   f_1 : \ty_{\sigma (1)} \to b_1 \ \cdots \   f_k  : \ty_{\sigma (k)} \to b_k  } 
+         \infer2{   \seq{\thinspace f_1 , \dots, f_k \thinspace}\thinspace\sigma : \ \ty_1,\dots, \ty_k \ \to \ b_1,\dots,b_k     }
+         \end{prooftree}  
+                 \end{gather*}        
+    \end{itemize}
+\end{tcolorbox}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Generalized Species of Structures[Fiore-Gambino-Hyland-Winskel, 2007]}
+ 
+\begin{itemize}
+   \item Object are small categories. 
+  \uncover<2->{\item $1$-cells  $ F : A \todi B$ are \emph{generalized species}: functors $ \mathsf{Sym}(A)^{op} \times B \to \Set $.}
+   \uncover<3->{
+  \item $2$-cells are natural transformations.}\uncover<4->{
+  \item Identities $ \mathsf{Id}_A : A \to A$ are hom-functors. } \uncover<5->{
+  \item For $ F : A \todi B $, $ G : B \todi C $, their composition:
+   \[ (G \circ F) (\Gamma; c) = \int^{  \Delta \in \mathsf{Sym}(B)  } 
+    G ( \Delta;  c  ) \times F^{\oc}(\Gamma; \Delta)        \]} 
+    \uncover<6->{
+    where
+    \[   F^{\oc}(\Gamma; b_1,\dots , b_n) = \int^{\Gamma_i \in \mathsf{Sym}(A)} \prod_{i =1}^n F(\Gamma_i; b_i)   \times \mathsf{Sym}(A)(\Gamma; \Gamma_1 ,\dots, \Gamma_n)              \]}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{(Symmetric) Multicategories are Monads of Species}
+
+  \begin{tcolorbox}[title=Monads of Species]
+  A \emph{monad} of species consists of an endospecies $ M : A \todi A $, equipped with 
+  \[ \mathsf{sub} : M \circ M \to M  \qquad   \mathsf{id} : \mathsf{Id}_A \to M                      \]
+  satisfying the usual commutative diagrams for monads.
+\end{tcolorbox}
+
+\begin{align*}
+  \mathsf{sub}_{\Gamma, b} : \quad   \int^{  \Delta \in \mathsf{Sym}(B)  } 
+    M ( \Delta;  c  ) \times M^{\oc}(\Gamma; \Delta) \qquad &\to \qquad     M(\Gamma; c  ) \\
+ ( s, (t_1,\dots, t_k), \sigma )\qquad &\mapsto  \qquad   \left( s \circ (t_1,\dots,t_k)             \right) \cdot \sigma   
+\end{align*}
+\end{frame}
+
+
+\begin{frame}[fragile]
+
+\frametitle{ A Refined Correspondence}
+
+
+\begin{columns}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Multicategories, colframe=green!50!black]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\linewidth}
+\footnotesize
+
+\begin{itemize}
+  \item \textbf{Objects} \ty, b, c \dots
+  \item \textbf{Morphisms} 
+  \[\begin{tikzpicture}[
+    morphism/.style={
+        draw,
+        regular polygon,
+        regular polygon sides=3,
+        shape border rotate=-90,
+        minimum size=1cm,
+        fill=white,
+        thick
+    },
+    edge/.style={
+        thick, -
+    }
+]
+
+% Operad node (smaller triangle)
+\node[morphism] (f) at (0,0) {$f$};
+
+% Output
+\draw[edge] (f.corner 1) -- +(0.2,0) node[right] {$b$};
+
+% Input attachment points (slightly tighter spacing)
+\coordinate (a)  at ([yshift=0.3cm]f.west);
+\coordinate (d)  at (f.west);
+\coordinate (ak) at ([yshift=-0.3cm]f.west);
+
+% short edges
+\draw[edge] ($(a)+(-0.1,0)$) -- (a) node[left] {$a_1$};
+\draw[edge] ($(ak)+(-0.1,0)$) -- (ak) node[left] {$a_k$};
+
+% dots
+\node at ($(d)+(-0.3,0.1)$) {$\vdots$};
+
+\end{tikzpicture} \]
+  \item \textbf{Composition}
+ \[ 
+  \begin{tikzpicture}[
+    morphism/.style={
+        draw,
+        regular polygon,
+        regular polygon sides=3,
+        shape border rotate=-90,
+        minimum size=1.5cm, % Increased size slightly for better spacing
+        fill=white,
+        thick,
+        inner sep=0pt
+    },
+    smallmorphism/.style={
+        draw,
+        regular polygon,
+        regular polygon sides=3,
+        shape border rotate=-90,
+        minimum size=0.6cm,
+        fill=white,
+        thick,
+        inner sep=0pt
+    },
+    edge/.style={thick}
+]
+
+% Main operation f
+\node[morphism] (f) at (3,0) {$s$};
+
+% Inputs g_i aligned vertically
+\node[smallmorphism] (g1) at (1.5, 0.5) {$t_1$};
+\node[smallmorphism] (gn) at (1.5, -0.5) {$t_n$};
+\node at (1.5, +0.1) {$\vdots$};
+
+% Straight parallel connections
+% We use (f.corner 2) and (f.corner 3) or calculation to find the flat side.
+% The simplest way for a triangle rotated -90 is to use the y-coordinates directly:
+\draw[edge] (g1.east) -- (f.west |- g1.east);
+\draw[edge] (gn.east) -- (f.west |- gn.east);
+
+\draw[edge] (g1.east) -- (f.west |- g1.east);
+\draw[edge] (gn.east) -- (f.west |- gn.east);
+
+% Input labels placed above the lines
+\node[above] at (2.3, 0.5) {$a_1$};
+\node[below] at (2.3, -0.5) {$a_n$};
+
+\node[above] (d) at (1, 0.3) {$\Gamma_1$};
+\node[below] (e) at (1, -0.3) {$\Gamma_n$};
+
+% Output
+\draw[edge] (f.east) -- +(0.2,0) node[right] {$b$};
+
+\end{tikzpicture}
+\]
+\end{itemize}
+
+\begin{center}
+
+\vspace{0.2cm}
+
+
+
+\end{center}  
+ \end{minipage}}
+    \end{column}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Term Calculi, colframe=red!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+
+
+\begin{center}
+\begin{itemize}
+  \item \textbf{Types} \ty, b, c \dots
+  \item \textbf{Terms} \[ \begin{prooftree}
+      \hypo{  x_1 : \ty_1 ,\dots, x_n : \ty_n \vdash s :  b    }
+  \end{prooftree}\]
+  \item \textbf{Substitution}
+  \vspace{0.2cm}
+  \[ \begin{prooftree}
+    \hypo{ x_1 : \ty_1,\dots, x_n : \ty_n \vdash s : b } \hypo{ \Gamma_i \vdash t_i : \ty_i}
+    \infer2{\Gamma_1,\dots, \Gamma_n \vdash \subst{s}{x_1,\dots, x_n}{t_1,\dots,t_n} : b}
+   \end{prooftree}\]
+\end{itemize}
+\vspace{0.3cm}
+Substitution is an operation on terms, satisfying \emph{associativity} and \emph{identity} laws.
+\end{center}      
+  \end{minipage}}
+    \end{column}
+\end{columns}   
+
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Operadic Approach to Term Calculi and Programming Languages}
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+  \item Abstract syntax with variable binding [Fiore et al.]
+  \item Hyland's operadic presentation of untyped $ \lambda$-calculus.
+  \item Mazza and Pellissier's theory of program approximations.
+  \item Saville's presentation of combinatory logic by abstrac clones. 
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+\section{Coherence for Representable Multicategories}
+
+\begin{frame}[fragile]
+  \frametitle{Representable Multicategories}
+
+  \begin{tcolorbox}
+   A \emph{tensor product} for $\mathcal{M} $:
+   \begin{itemize}
+    \item For all $ k \in \mathbb{N} $ and $\ty_1,\dots, \ty_k \in \mathcal{M}_0 $, a \emph{tensor} $ \tensd{\ty}{1}{k} \in \mathcal{M}_0$.
+    \item For all $ k \in \mathbb{N} $ and $\ty_1,\dots, \ty_k \in \mathcal{M}_0 $, a \emph{universal morphism} \[\mathsf{re}_{\ty_1,\dots,\ty_k} : \ty_1,\dots, \ty_k \to \tensd{\ty}{1}{k} .\]
+    \item The map 
+     \[ \begin{tikzcd}[ampersand replacement=\&]
+	{\mathcal{M}(\Gamma,\tensd{\ty}{1}{k}, \Delta; b)} \&\& {\mathcal{M}(\Gamma,\ty_1,\dots, \ty_k, \Delta; b)}
+	\arrow[""{name=0, anchor=center, inner sep=0}, "{-\circ (\Gamma, \mathsf{re}_{\ty_1,\dots,\ty_k} ,\Delta)}", curve={height=-18pt}, from=1-1, to=1-3]\only<2->{
+	\arrow[""{name=1, anchor=center, inner sep=0}, curve={height=-18pt}, from=1-3, to=1-1]
+	\arrow["\dashv"{anchor=center, rotate=-90}, draw=none, from=0, to=1]}
+\end{tikzcd}\]
+\only<2->{is \emph{invertible}.}
+   \end{itemize} 
+  \end{tcolorbox}
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Adjunction}
+
+  \[ \begin{tikzcd}[ampersand replacement=\&]
+	\Set \&\& {\mathsf{Rep}} \&\& \only<3->{{\mathsf{MonCat}}}
+	\only<2->{\arrow[""{name=0, anchor=center, inner sep=0}, curve={height=-8pt}, from=1-1, to=1-3]}
+	\arrow[""{name=1, anchor=center, inner sep=0}, curve={height=8pt}, tail reversed, no head, from=1-1, to=1-3]
+	\only<3->{\arrow[""{name=2, anchor=center, inner sep=0}, curve={height=-8pt}, tail reversed, no head, from=1-3, to=1-5]}
+	\only<3->{\arrow[""{name=3, anchor=center, inner sep=0}, curve={height=8pt}, from=1-3, to=1-5]}
+	\only<2->{\arrow["\dashv"{anchor=center, rotate=-90}, draw=none, from=0, to=1]}
+	\only<3->{\arrow["\simeq"{anchor=center}, draw=none, from=2, to=3]}
+\end{tikzcd}  \]
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{ The Representable Calculus }
+
+
+\begin{tcolorbox}[title=Grammar of Types and Terms]
+\begin{itemize}
+  \item Representable \emph{types}: 
+  \[    \mathsf{Ty}(X) \ni \ty ::= o \in X \mid \tensd{\ty}{1}{k} \qquad k \in \mathbb{N}                      \]
+  \item Representable \emph{terms}: 
+  \[    \Lambda_{\mathsf{rep}}(X) \ni s, t ::= x \mid \seqdots{s}{1}{k}  \mid s[\seq{x_1^{\ty_1}, \dots, x_k^{\ty_k}}:= t ]         \qquad (k \in \mathbb{N})       \]
+\end{itemize}
+
+
+
+
+
+\end{tcolorbox}
+\pause
+
+\vspace{0.2cm}
+\pause
+
+\begin{tcolorbox}[title=Examples]
+\[    \seq{x,y}[\seq{x,y}:=z]  \]
+\[    \seq{x}[\seq{x}:= \left(\seq{ z   }[\seq{z}:= y] \right) ]  \qquad            \seq{x}[\seq{x}:= \seq{ z   }  ] [\seq{z}:= y]        \]
+
+\end{tcolorbox}
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Representable Type System}
+\[   \begin{prooftree}
+  \hypo{ \ty \in \mathsf{Ty}(X)  } 
+  \infer1{  x : \ty \vdash x : \ty  }
+\end{prooftree}      
+\qquad \qquad
+\begin{prooftree}
+  \hypo{  \Gamma_1 \vdash s_1 : \ty_1                       }\hypo{\cdots}\hypo{\Gamma_k \vdash s_k : \ty_k}\hypo{ \Gamma_i \cap \Gamma_j = \emptyset }
+  \infer4{\Gamma_1,\dots, \Gamma_k \vdash \seqdots{s}{1}{k} : \tensd{\ty}{1}{k}  }
+\end{prooftree}
+\]
+\vspace{1.5cm}
+\[   \begin{prooftree}
+   \hypo{ \Gamma_1 \vdash t : \tensd{\ty}{1}{k}     }\hypo{\Gamma_2, x_1 : \ty_1,\dots, x_n : \ty_k, \Gamma_3 \vdash s : b}\hypo{ \Gamma_i \cap \Gamma_j = \emptyset }
+   \infer3{ \Gamma_2, \Gamma_1, \Gamma_3 \vdash s[\seq{x_1^{\ty_1},\dots, x_k^{\ty_k}} := t ] : b  }
+\end{prooftree}       \]
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{ Term Rewriting}
+\begin{tcolorbox}[title=Substitution on Terms]
+  \[  \Delta_1, x_1 : \ty_1 , \dots, x_k : \ty_k, \Delta_2 \vdash s : b \qquad        \Gamma_i \vdash t_i : \ty_i                        \] 
+  \[ \Delta_1, \Gamma_1,\dots,\Gamma_k, \Delta_2 \vdash \subst{s}{x_1,\dots x_k}{t_1,\dots, t_k} : b          \]
+  satisfying \emph{associativity} and \emph{identity} laws.
+\end{tcolorbox}
+\pause
+\vspace{0.2cm}
+\begin{tcolorbox}[title={$ \beta$ and $ \eta$}]
+   \[      \Gamma \vdash   s[x_1^{\ty_1},\dots, x_k^{\ty_k} := \seqdots{t}{1}{k}] : b \quad \to_{\beta}  \quad \Gamma \vdash \subst{s}{x_1,\dots,x_k}{t_1,\dots,t_k}   :b            \]
+   \[  \Gamma \vdash   s : \tensd{\ty}{1}{k} \quad \to_{\eta} \quad   \Gamma \vdash \seqdots{x}{1}{k}[x_1^{\ty_1},\dots, x_k^{\ty_k} := s] : \tensd{\ty}{1}{k}                         \]
+\end{tcolorbox}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Termination}
+
+
+  \begin{tcolorbox}
+    $ \to^\ast \subseteq \Lambda_{\mathsf{rep}}(\Gamma; \ty) \times \Lambda_{\mathsf{rep}}(\Gamma; \ty) $ it is the reflexive and transtive closure of $\to_\beta \cup \to_\eta $.
+  \end{tcolorbox}
+
+\pause
+ Substitution is multi-\emph{linear}:
+    \[   \seq{x,y}[\seq{x,y}= \seq{q,v}][\seq{q,v}:= \seq{r,t}  ]  \ \to_{\beta}^\ast \   \seq{r,t}                  \]
+
+     \vspace{0.3cm}
+\pause
+  \begin{tcolorbox}
+   \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+  \item The \emph{size} of terms decreases under $ \beta$, so the relation is terminating. \pause
+  \item We can also find a type-related measure for termination of (restricted) $ \eta$. \pause
+  \item We get \emph{strong normalization} (that is, termination) of the full reduction. 
+\end{itemize}
+  \end{tcolorbox}
+
+
+
+  
+
+
+
+\end{frame}
+
+\begin{frame}[fragile]
+  \frametitle{Confluence}
+
+  \begin{tcolorbox}
+    
+We also have \emph{confluence}: given $ s \to^\ast s_1 $ and $ s \to^\ast s_2 $, there exist $ t$ s.t. 
+\[\begin{tikzcd}[ampersand replacement=\&]
+	\& s \& \\
+	{s_1} \&\& {s_2} \\
+	\& t
+	\arrow[from=1-2, to=2-1]
+	\arrow[from=1-2, to=2-3]
+	\arrow[dotted, from=2-1, to=3-2]
+	\arrow[dotted, from=2-3, to=3-2]
+\end{tikzcd}\]
+Which entails \emph{uniquness} of normal forms.
+
+  \end{tcolorbox}
+\pause
+We have a function 
+\[\begin{tikzcd}[ampersand replacement=\&]
+	{\Lambda_{\mathsf{rep}}(\Gamma; \ty)} \&\& {\Lambda_{\mathsf{rep}}(\Gamma; \ty)}
+	\arrow["{\NF{-}}", from=1-1, to=1-3]
+\end{tikzcd}\]
+
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Structural Equivalence}
+
+  We need additional equalities on terms: 
+
+  \begin{tcolorbox}
+    \begin{align*}
+       \seq{ t_1,\dots, t_i [\vec{x} := \vec{s}], \dots, t_k     } \ &\equiv \ \seqdots{t}{1}{k}[\vec{x}:=\vec{s}]  \qquad &\vec{x} \text{ not free in } t_j  \\
+       s[\vec{x} := \left( t[\vec{y} := u] \right)] \ &\equiv \ s[\vec{x} := t][\vec{y} := u] \qquad &\vec{y} \text{ not free in } s\\
+       s[\vec{x}:=t][\vec{y}:= u] \ &\equiv \ s[\vec{y}:=u][\vec{x}:=t] \qquad &  \vec{y}  \text{ not free in }   t
+    \end{align*}
+  \end{tcolorbox}
+\pause
+\vspace{0.3cm}
+  However, we can always \emph{postpone} structural equivalence (cfr. Accattoli-Kesner LSC):
+
+  \vspace{0.4cm}
+  \begin{tcolorbox}[title=Strong Bisimulation]
+    if $ s \equiv s' $ and $ s \to t $ then there exists $ t'$, s.t. $ s' \to t' $ and $ t \equiv t'$.
+  \end{tcolorbox}
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Free Representable Multicategories}
+
+
+  \begin{tcolorbox}[title=Congruence on Terms]
+    \begin{itemize}
+      \item $s =_{\beta \eta}  t \qquad := \qquad s \to^\ast t $ or $ t \to^\ast s $.
+    \item   $s \sim_{\mathsf{ref}} t \qquad := \qquad s =_{\beta \eta} t  $ or $  s \equiv t$.
+    \end{itemize}
+  \end{tcolorbox}
+\pause
+ \begin{tcolorbox}[title=The Multicategory $ \mathsf{Rep}(X)$]
+  \begin{itemize}
+    \item Objects: 
+        \[  \mathsf{Rep}(X)_0 \ni \ty ::= o \in X \mid \tensd{\ty}{1}{k}       \]
+    \item Morphisms: \[ \mathsf{Rep}(X) (\Gamma; \ty)  \qquad = \qquad \{ s \mid  \Gamma \vdash s : \ty  \} / \sim_{\mathsf{rep}} \]
+    \item Composition is given by \emph{substitution}.
+  \end{itemize}
+ \end{tcolorbox} 
+
+
+\end{frame}
+
+\begin{frame}
+
+  \frametitle{Representable Structure}
+  
+   \begin{lemma}[Substitution and Congruence]
+  If $ s \sim_{\mathsf{ref}} s' $ and $ \vec{t} \sim_{\mathsf{ref}} \vec{t}' $ then $  \subst{s}{\vec{x}}{\vec{t}} \sim_{\mathsf{ref}}  \subst{s'}{\vec{x}}{\vec{t}'}  $
+\end{lemma}
+\pause
+The \emph{universal} morphisms are sequences of variables:
+\[ x_1 : \ty_1,\dots, x_k : \ty_k \vdash  \seqdots{x}{1}{k} : \tensd{\ty}{1}{k} \] \pause
+The representable structure:
+\[
+\begin{tikzcd}[ampersand replacement=\&]
+	{\mathsf{Rep}(X)(\Gamma, \tensd{\ty}{1}{k}, \Delta; b)} \&\& {\mathsf{Rep}(X)(\Gamma, \ty_1,\dots, \ty_k, \Delta; b)}
+	\arrow[""{name=0, anchor=center, inner sep=0}, "{\subst{-}{x}{\seqdots{x}{1}{k}}}", curve={height=-12pt}, from=1-1, to=1-3]
+	\arrow[""{name=1, anchor=center, inner sep=0}, "{-[x_1,\dots,x_k := x]}", curve={height=-12pt}, from=1-3, to=1-1]
+	\arrow["\dashv"{anchor=center, rotate=-90}, draw=none, from=0, to=1]
+\end{tikzcd}
+\]
+\[  s =_{\eta} \subst{s}{x}{\vec{x}} [ \vec{x} := x]  \qquad \qquad s[\vec{x} := \vec{x}] =_{\beta} \subst{s}{\vec{x}}{\vec{x}} = s      \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Coherence Theorem}
+
+   \begin{theorem}
+    Let $ \gamma \vdash s : \ty $ and $ \gamma \vdash s' : \ty $ be normal terms. Then $ s \equiv s'$.
+  \end{theorem} \pause
+  \begin{proof}
+    The proof is a straighforward induction on the structure of normal forms.
+  \end{proof}
+\pause
+Exploiting \emph{termination} and \emph{confluence}, we then get:
+
+  \begin{theorem}
+    Let $ [s], [s']  \in \mathsf{Rep}(\gamma; \ty) $. Then $ \NF{s} \equiv \NF{s'}$. 
+  \end{theorem}
+  
+\pause
+From which we obtain \emph{coherence} as corollary:
+
+  \begin{theorem}[MacLane]
+    Let $ [s], [s']  \in \mathsf{Rep}(\gamma; \ty) $. Then $ [s] = [s'].$
+  \end{theorem}
+
+
+\end{frame}
+
+\section{The Symmetric Case}
+
+\begin{frame}
+  \frametitle{A Naive Symmetric Type System}
+
+  \[   \begin{prooftree}
+  \hypo{ \ty \in \mathsf{Ty}(X)  } 
+  \infer1{  x : \ty \vdash x : \ty  }
+\end{prooftree}      
+\qquad \qquad
+\begin{prooftree}
+  \hypo{  \Gamma_1 \vdash s_1 : \ty_1                       }\hypo{\cdots}\hypo{\Gamma_k \vdash s_k : \ty_k}\hypo{ \Gamma_i \cap \Gamma_j = \emptyset }
+  \infer4{\Gamma_1,\dots, \Gamma_k \vdash \seqdots{s}{1}{k} : \tensd{\ty}{1}{k}  }
+\end{prooftree}
+\]
+\vspace{1cm}
+\[   \begin{prooftree}
+   \hypo{ \Gamma_1 \vdash t : \tensd{\ty}{1}{k}     }\hypo{\Gamma_2, x_1 : \ty_1,\dots, x_n : \ty_k, \Gamma_3 \vdash s : b}\hypo{ \Gamma_i \cap \Gamma_j = \emptyset }
+   \infer3{ \Gamma_2, \Gamma_1, \Gamma_3 \vdash s[\seq{x_1^{\ty_1},\dots, x_k^{\ty_k}} := t ] : b  }
+\end{prooftree}       \]
+\vspace{1cm}
+\[       \begin{prooftree}
+    \hypo{ x_1 : \ty_1 , \dots, x_n : \ty_n \vdash s : b }\hypo{\tyf{\sigma} : [n] \cong [n]}
+    \infer2{ x_{\sigma (1)} : \ty_{\sigma(1)},\dots, x_{\sigma(n)} : \ty_{\sigma(n)} \vdash s : b  }
+\end{prooftree}             \]
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Lack of Canonicity}
+  Let $ \sigma : [2] \cong [2] $ be the swap permutation. The derivations 
+  \[  \begin{prooftree}
+     \hypo{ x : o \vdash x : o    }\hypo{y : o \vdash y : o}
+     \infer2{ x : o, y : o \vdash \seq{x,y} : (o \otimes o)   }
+     \hypo{ z : o \vdash z : o  }
+     \infer2{ x : o, y : o, z : o \vdash \seq{\seq{x,y},z} : ((o \otimes o) \otimes o)     } \hypo{ \sigma + \mathsf{id}  }
+     \infer2{  y : o, x : o, z : o \vdash   \seq{\seq{x,y},z} : ((o \otimes o) \otimes o)            }
+  \end{prooftree}            \]
+and
+   \[  \begin{prooftree}
+     \hypo{ x : o \vdash x : o    }\hypo{y : o \vdash y : o}
+     \infer2{ x : o, y : o \vdash \seq{x,y} : (o \otimes o)   } \hypo{\sigma}
+     \infer2{  y : o, x : o \vdash \seq{x,y} : (o \otimes o)      }
+     \hypo{ z : o \vdash z : o  }
+     \infer2{ y, x : o, z : o \vdash \seq{\seq{x,y},z} : ((o \otimes o) \otimes o)     }
+     \infer1{  y : o, x : o, z : o \vdash   \seq{\seq{x,y},z} : ((o \otimes o) \otimes o)            }
+  \end{prooftree}            \]
+  correspond to the \emph{same} typed term.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Shuffling is the Way}
+  Restrict the choice of permutation to \emph{shuffles}:
+  \[  \begin{prooftree}
+     \hypo{ x : o \vdash x : o    }\hypo{y : o \vdash y : o}
+     \infer2{ x : o, y : o \vdash \seq{x,y} : (o \otimes o)   } \hypo{\sigma}
+     \infer2{  y : o, x : o \vdash \seq{x,y} : (o \otimes o)      }
+     \hypo{ z : o \vdash z : o  }
+     \infer2{ y, x : o, z : o \vdash \seq{\seq{x,y},z} : ((o \otimes o) \otimes o)     }
+     \infer1{  y : o, x : o, z : o \vdash   \seq{\seq{x,y},z} : ((o \otimes o) \otimes o)            }
+  \end{prooftree}       \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{A Shuffled System}
+
+  \[   \begin{prooftree}
+  \hypo{ \ty \in \mathsf{Ty}(X)  } 
+  \infer1{  x : \ty \vdash x : \ty  }
+\end{prooftree}      
+\qquad \qquad
+\begin{prooftree}
+  \hypo{  \Gamma_1 \vdash s_1 : \ty_1                       }\hypo{\cdots}\hypo{\Gamma_k \vdash s_k : \ty_k}\hypo{ \sigma \in \mathsf{shu}(\Gamma_1,\dots, \Gamma_k) }\infer4{ \sigma \cdot (\Gamma_1,\dots, \Gamma_k) \vdash \seqdots{s}{1}{k} : \tensd{\ty}{1}{k}  }
+\end{prooftree}
+\]
+\vspace{1.5cm}
+\[   \begin{prooftree}
+   \hypo{ \Gamma_1 \vdash t : \tensd{\ty}{1}{k}     }\hypo{\Gamma_2, x_1 : \ty_1,\dots, x_n : \ty_k, \Gamma_3 \vdash s : b}\hypo{ \sigma \in \mathsf{shu}(\Gamma_2,\Gamma_1,\Gamma_3) }
+   \infer3{ \sigma \cdot (\Gamma_2, \Gamma_1, \Gamma_3) \vdash s[\seq{x_1^{\ty_1},\dots, x_k^{\ty_k}} := t ] : b  }
+\end{prooftree}       \]
+\end{frame}
+      
+\begin{frame}
+  \frametitle{Free Symmetric Representable Multicategories}
+
+
+  \begin{tcolorbox}[title=Congruence on Terms]
+    \begin{itemize}
+      \item $s =_{\beta \eta}  t \qquad := \qquad s \to^\ast t $ or $ t \to^\ast s $.
+    \item   $s \sim_{\mathsf{sref}} t \qquad := \qquad s =_{\beta \eta} t  $ or $  s \equiv t$.
+    \end{itemize}
+  \end{tcolorbox}
+\pause
+ \begin{tcolorbox}[title=The Multicategory $ \mathsf{SRep}(X)$]
+  \begin{itemize}
+    \item Objects: 
+        \[  \mathsf{SRep}(X)_0 \ni \ty \quad ::= \quad o \in X \mid \tensd{\ty}{1}{k}       \]
+    \item Morphisms: \[ \mathsf{SRep}(X) (\Gamma; \ty)  \quad = \quad \{ s \mid  \Gamma \vdash s : \ty  \} / \sim_{\mathsf{rep}} \]
+    \item Composition is given by \emph{substitution}.
+  \end{itemize}
+ \end{tcolorbox} 
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Coherence Theorem}
+
+\begin{theorem}
+  Given a normal form $ \gamma \vdash s : \ty $, there exist a unique permutation $\sigma \in \mathsf{stab}(\gamma) $ and permutation-free term $ s' $ s.t. $ s = \sigma \cdot s' $.
+\end{theorem}
+\vspace{0.5cm} \pause
+Hence, to any normal form $ s$ we can assign its \emph{underling permutation} $\mathsf{perm}(s) $.
+\vspace{0.5cm} \pause
+\begin{theorem}[MacLane]
+  Let $ [s],[s'] \in \mathsf{SRep}(\gamma;\ty) $. If $ \mathsf{perm}(\NF{s}) = \mathsf{perm}(\NF(s')) $ then $ s =_{\mathsf{srep}} s' $.
+\end{theorem}
+
+\end{frame}
+
+
+\begin{frame}
+\centering
+\huge{Thank You!}
+\end{frame}
+
+\end{document}

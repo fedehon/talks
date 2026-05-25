@@ -1,0 +1,48 @@
+
+
+\frametitle{ Types For Programs  }
+
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\centering
+\textcolor{emacskeyword}{\textbf{JavaScript}}
+\begin{lstlisting}[style=emacscompact,language=JavaScript]
+function factorial(n)
+ {
+  if (n < 0) {
+    throw new Error(
+      "Negative input");
+  }
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+\end{lstlisting}
+\pause
+\vspace{-2mm}
+
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\centering
+\textcolor{emacstype}{\textbf{TypeScript}}
+\begin{lstlisting}[style=emacscompact,language=TypeScript]
+function factorial(n: number): number {
+  if (n < 0) {
+    throw new Error(
+      "Negative input");
+  }
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+\end{lstlisting}
+\vspace{-2mm}
+\end{column}
+\end{columns}
+\pause
+\begin{tcolorbox}[title=Factorial as a functional program]
+
+\[        \mathsf{factorial}(-) : \mathsf{Nat} \to \mathsf{Nat}      \]
+\[                (\la{x} \mathsf{factorial}(x)) 5 \ \rightsquigarrow \ \mathsf{factorial}(5)  \ \rightsquigarrow \ 120                                    \]
+
+\end{tcolorbox}
+

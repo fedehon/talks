@@ -1,0 +1,25 @@
+\frametitle{Confluence}
+
+  \begin{tcolorbox}
+
+We also have \emph{confluence}: given $ s \to^\ast s_1 $ and $ s \to^\ast s_2 $, there exist $ t$ s.t.
+\[\begin{tikzcd}[ampersand replacement=\&]
+	\& s \& \\
+	{s_1} \&\& {s_2} \\
+	\& t
+	\arrow[from=1-2, to=2-1]
+	\arrow[from=1-2, to=2-3]
+	\arrow[dotted, from=2-1, to=3-2]
+	\arrow[dotted, from=2-3, to=3-2]
+\end{tikzcd}\]
+Which entails \emph{uniqueness} of normal forms.
+
+  \end{tcolorbox}
+\pause
+We have a function
+\[\begin{tikzcd}[ampersand replacement=\&]
+	{\Lambda_{\mathsf{rep}}(\Gamma; \ty)} \&\& {\Lambda_{\mathsf{rep}}(\Gamma; \ty)}
+	\arrow["{\NF{-}}", from=1-1, to=1-3]
+\end{tikzcd}\]
+
+

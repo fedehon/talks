@@ -1,0 +1,31 @@
+\frametitle{ Lack of Communication                }
+\[  \begin{tikzpicture}[
+    > = Latex,  % Arrow head style
+    line width = 0.5pt,
+    error/.style = {font=\Huge, text=red},
+    node distance = 1cm  % Horizontal spacing between nodes
+]
+
+% Top nodes (just text)
+\node (node1) {$ \mathsf{lin}(M) : \seq{ \seq{o} \multimap o }^2 \multimap o                                             $};
+\node[right=of node1] (node2) {};
+\node[right=of node2] (node3) {$\mathsf{lin}(N) : \seq{o,o} \multimap o$};
+
+% Calculate midpoint
+\path (node1) -- coordinate[midway] (midpoint) (node3);
+
+% Error symbol at bottom center
+\node[error, below=3cm of midpoint] (error) {\Huge\textbf{!}};
+
+% Draw connecting lines forming a triangle
+\draw[->, red] (node1) -- (error);
+\draw[->, red] (node3) -- (error);
+
+\end{tikzpicture} \]
+\pause
+
+However, we have a \emph{nested} `structural rule':
+\[      c_o \multimap o : (   \seq{o,o} \multimap o    ) \to (\seq{o} \multimap o)                         \]
+where $ c_o : \seq{o} \to \seq{o,o} $.
+
+
