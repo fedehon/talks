@@ -1,0 +1,977 @@
+\documentclass[aspectratio=169, dvipsnames,table,xcdraw]{beamer}
+
+\usepackage{beamerthemeshadow}
+\setbeamercovered{transparent}
+\usepackage{xcolor}
+\usepackage[english]{babel}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usetheme{Dresden}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{changepage}
+\usepackage{enumitem}
+\usepackage{forest}
+\usepackage[autoplay, loop]{animate}
+\makeatletter
+
+\setbeamertemplate{footline}{%
+\hfill            \insertframenumber{} / \inserttotalframenumber\hspace*{1ex}
+    }
+
+\makeatother
+\definecolor{blue}{RGB}{51,131,255}
+\definecolor{light-gray}{gray}{0.95}
+
+\setbeamercolor{alerted text}{fg=black}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{block body}{bg=normal text.bg!10! light-gray}
+\setbeamercolor{block title alerted}{use={normal text,alerted text},fg=alerted text.fg!75!normal text.fg,bg=normal text.bg!75!black}
+\setbeamercolor{block title}{bg=MidnightBlue}
+
+\setbeamercolor{fine separation line}{}
+\setbeamercolor{frametitle}{bg=MidnightBlue!90, fg=brown}
+\setbeamercolor{item projected}{fg=black}
+\setbeamercolor{separation line}{}
+\setbeamercolor{sidebar}{bg=red}
+\setbeamercolor{sidebar}{parent=palette primary}
+\setbeamercolor{structure}{bg=black, fg=MidnightBlue}
+\setbeamercolor{subsection in sidebar}{fg=brown}
+\setbeamercolor{subsection in sidebar shaded}{fg=grey}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{titlelike}{fg=white}
+\setbeamercolor{emph}{fg=BrickRed}
+\renewcommand<>{\emph}[1]{%
+  {\usebeamercolor[fg]{emph}\only#2{\itshape}#1}%
+}
+
+
+%\setbeamercolor{background canvas}{bg=black}
+%\setbeamercolor{normal text}{fg=white}
+
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamercolor{frametitle}{fg=white}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle}{  \begin{beamercolorbox}[sep=0.1cm,ht=1.7em,wd=\paperwidth]{frametitle}
+\insertframetitle 
+
+         \end{beamercolorbox}
+}
+
+
+
+\usepackage[utf8]{inputenc} 
+\usepackage{mathtools}
+\usepackage{amsmath}
+% inference trees
+\usepackage{ebproof}
+\usepackage[autostyle]{csquotes}
+%\usepackage{colortbl}
+% better bibliography
+\usepackage[doi=false]{biblatex}
+\addbibresource{thesis.bib}
+\newcommand*{\citehere}[1]{{\footnotesize\fullcite{#1}}}
+
+% fonts & symbols
+\usepackage[T1]{fontenc} 
+\usepackage{lmodern} 
+\usepackage{amssymb} 
+\usepackage{stmaryrd} 
+\usepackage{cmll}
+% tikz
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{tkz-graph}
+\usepackage{quiver}
+\usetikzlibrary{matrix,arrows,decorations.markings,decorations.pathmorphing,shapes.callouts, shapes.geometric}
+\tikzset{
+  onslide/.code args={#1}{%
+    \alt<#1>{}{\pgfkeysalso{transparent}}%
+  },
+  only/.code args={<#1>#2}{%
+    \only<#1>{\pgfkeysalso{#2}}%
+  },
+  alt/.code args={<#1>#2#3}{%
+    \only<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}%
+  },
+  temporal/.code args={<#1>#2#3#4}{%
+    \temporal<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}{\pgfkeysalso{#4}}%
+  },
+}
+
+
+\tikzset{
+    dist/.style={->, decoration={"\mid" marking}},
+    span/.style={decoration={"\mid" marking}},
+    acyclic/.style={decoration={"\sim" above}},
+    acyclic'/.style={decoration={"\sim" below}},
+    cof/.style={>->},
+    acycof/.style={cof, acyclic},
+    acycof'/.style={cof, acyclic'},
+    fibrant/.style={->>},
+    acyfib/.style={fibrant, acyclic},
+    acyfib'/.style={fibrant, acyclic'},
+    spanmaps/.style={decoration={"\circ" marking}},
+    sepfib/.style={fibrant, spanmaps},
+}
+\tikzcdset{large/.style={column sep=2cm}}
+% \morphism*[f]{A}[arrowopts]{B}
+% = f : \begin{tikzcd}[cramped] A \arrow[r,arrowopts] & B \end{tikzcd}
+% \morphism{A}[arrowopts]{B}
+% = \begin{tikzcd} A \arrow[r,arrowopts] & B \end{tikzcd}
+\NewDocumentCommand{\morphism}{somO{}m}{%
+    \IfNoValueF{#2}{#2:}%
+    \begin{tikzcd}
+        [ ampersand replacement=\&, \IfBooleanT{#1}{cramped} ]
+        #3\arrow[r,#4] \& #5
+    \end{tikzcd}%
+}
+
+% theorems
+\usepackage{amsthm}
+\tcbuselibrary{skins} 
+\newtheorem{thm}{Theorem}[subsection]
+
+
+% todonotes
+\usepackage[textsize=footnotesize]{todonotes}
+\newcommand\LV[1]{\todo[fancyline,color=yellow!20!white]{L: #1}}
+\newcommand\FO[1]{\todo[fancyline,color=cyan!25!white]{F: #1}}
+\newcommand\tikzmark[1]{%
+  \tikz[remember picture,overlay]\node (#1) {};%
+}
+
+\DeclareSymbolFont{extraup}{U}{zavm}{m}{n}
+\DeclareMathSymbol{\varheart}{\mathalpha}{extraup}{86}
+
+\newcommand\Connect[3][]{%
+\tikz[remember picture,overlay]
+  \draw[->,red,>=latex,#1] (#2.north east) -- ( $ (#3.north west) + (-20pt,0) $ );%
+}
+
+\def\leftset{(0,0) circle(1.5cm)}
+\def\rightset{(0:2.5cm) circle(1.5cm)}
+\def\belset{(-2:1) circle(1.5cm)}
+
+%
+% paper-specific notations
+%
+\tikzstyle{b} = [rectangle, draw, fill=blue!20, node distance=2cm, text width=10em, text centered, rounded corners, minimum height=2em, thick]
+
+\newcommand*{\toes}{\rightsquigarrow}
+\definecolor{lightgreen}{rgb}{0.88, 1.0, 0.88}
+\definecolor{lightred}{rgb}{1.0, 0.88, 0.88}
+
+
+\definecolor{emacsbg}{rgb}{0,0,0}
+\definecolor{emacsfg}{rgb}{0.9,0.9,0.9}
+\definecolor{emacsstring}{rgb}{1,0.43,0}
+\definecolor{emacscomment}{rgb}{0.5,0.5,0.5}
+\definecolor{emacskeyword}{rgb}{0.68,0.26,1}
+\definecolor{emacstype}{rgb}{0.34,0.7,1}
+
+% Compact listings style
+\lstdefinestyle{emacscompact}{
+    basicstyle=\small\ttfamily\color{emacsfg},
+    backgroundcolor=\color{emacsbg},
+    keywordstyle=\color{emacskeyword},
+    commentstyle=\color{emacscomment},
+    stringstyle=\color{emacsstring},
+    showstringspaces=false,
+    tabsize=2,
+    breaklines=true,
+    frame=none
+}
+
+\lstdefinelanguage{JavaScript}{
+  keywords={function, return, if, throw, else},
+  morecomment=[l]{//},
+  stringstyle=\color{emacsstring}
+}
+
+\lstdefinelanguage{TypeScript}{
+  keywords={function, return, if, throw, else},
+  morecomment=[l]{//},
+  ndkeywords={number},
+  ndkeywordstyle=\color{emacstype},
+  stringstyle=\color{emacsstring}
+}
+
+
+\AtBeginSubsection[]{
+  \frame<beamer>{ 
+    \frametitle{Outline}   
+
+\tableofcontents[currentsection,currentsubsection,sectionstyle=show/hide,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/show/shaded/shaded]}
+}
+
+
+\input{macro}
+
+
+\title{An explicit shuffle construction of the homotopy span model of linear logic}
+\author{ Paul-André Melliès \quad  \textbf{Federico Olimpieri}  \quad Lionel Vaux Auclair }
+\date{MFPS 2026}
+
+
+
+\begin{document}
+
+\frame{
+  \titlepage}
+
+\AtBeginSection[]
+{
+ \begin{frame} \frametitle{Summary}
+   \tableofcontents[currentsection]\end{frame}
+ }
+  \section{Introduction}
+
+
+  \begin{frame}
+    \frametitle{Relational Semantics}
+
+\begin{columns}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Relational Model, colframe=green!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+
+\begin{itemize}
+  \item Proofs as \emph{relations}: 
+   \[           \sem{}{\pi} \subseteq  \sem{}{A} \times \sem{}{B}              \]
+   \item \emph{Compact closed} + \emph{biproducts}:
+   \[ A \otimes B \ = \ A \multimap B \ =  \ A \times B        \]
+   \[A \with B \ = \ A \oplus B \ =  \ A \sqcup B    \]
+   \item \emph{Exponentials}: 
+   \[  \oc A \ =  \ \wn A  \ = \ \mathsf{Multi}_f(A)                 \]  
+\end{itemize}
+\begin{center}
+
+
+
+
+
+
+
+\end{center}  
+ \end{minipage}}
+    \end{column}
+    \only<2->{
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Quantitative approximation, colframe=red!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+\begin{center}
+\begin{tcolorbox}
+\textbf{Resource approximation} 
+\[  A \Rightarrow B \ =   \ \oc A \multimap B \ = \  \mathsf{Multi}_f(A) \times B \]     
+\[         ([\ty_1,\dots, \ty_k],b) \in \sem{}{\vdash M : A \Rightarrow B}  \]
+\end{tcolorbox}
+\end{center}    
+\begin{tcolorbox}[title=Question]
+How many resources are used?\\
+(time, space \dots)  
+
+ [De Carvalho 2007, \dots]
+\end{tcolorbox}  
+  \end{minipage}}
+    \end{column}}
+\end{columns}  
+
+  \end{frame}
+
+  \begin{frame}[fragile]
+    \frametitle{Categorifying Relations}
+
+\begin{columns}
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Distributors, colframe=green!50!black]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+\[   f : A \times B \to \{ 0,1 \}   \quad \leadsto  \quad    f : A^{op} \times B \to \Set     \] 
+\begin{itemize}
+  \item 2-cells:    \scalebox{0.7}{\parbox{1.05\linewidth}{ \begin{tikzcd}[ampersand replacement=\&]
+	{A^{op} \times B} \&\& \Set
+	\arrow[""{name=0, anchor=center, inner sep=0}, curve={height=-12pt}, from=1-1, to=1-3]
+	\arrow[""{name=1, anchor=center, inner sep=0}, curve={height=12pt}, from=1-1, to=1-3]
+	\arrow[shorten=5pt, Rightarrow, from=0, to=1]
+\end{tikzcd}}}
+  \item Composition by \emph{coend}:
+   \[     G \circ F (a,c) = \int^{b \in B} G (b,c) \times F(a,b)                 \]
+   \item  
+   \[ A \otimes B \ =  \ {A \times B} \quad A \multimap B  \ = \ {A^{op} \times B}  \] \[A \with B \ = \ A \sqcup B     \]
+
+\end{itemize}
+ \end{minipage}}
+    \end{column}
+
+    \only<2->{
+    \begin{column}{.45\textwidth}
+        \tcbox[title=Spans, colframe=red!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\linewidth}
+\footnotesize
+
+\begin{center}
+  \[   
+   f \subseteq A \times B   \quad \leadsto \quad
+     A \leftarrow f  \rightarrow B  
+           \]
+\begin{itemize} 
+  \item 2-cells: \scalebox{0.65}{\parbox{1.05\linewidth}{\begin{tikzcd}[ampersand replacement=\&,column sep=1.5em,row sep=.5ex]
+\&\&
+R\arrow[dddd,->,""] 
+\arrow[lldd,->] 
+\arrow[rrdd,->] 
+\\
+\\
+A
+\&\&\&\& 
+B\,
+\\
+\\
+\&\&
+S\arrow[lluu,->] 
+\arrow[rruu,->] 
+\end{tikzcd}}}
+   \item  Composition:    \scalebox{0.5}{\parbox{1.05\linewidth}{\begin{tikzcd}[ampersand replacement=\&]
+	\&\& {S \times_B R } \&\& \\
+	\& S \&\& R \\
+	A \&\& B \&\& C
+	\arrow[from=1-3, to=2-2]
+	\arrow[from=1-3, to=2-4]
+	\arrow["\lrcorner"{anchor=center, pos=0.125, rotate=-45}, draw=none, from=1-3, to=3-3]
+	\arrow[from=2-2, to=3-1]
+	\arrow[from=2-2, to=3-3]
+	\arrow[from=2-4, to=3-3]
+	\arrow[from=2-4, to=3-5]
+\end{tikzcd}}}
+    \item  
+   \[ A \otimes B \ =  \ {A \times B} \quad A \multimap B  \ = \ {A^{op} \times B}  \] \[A \with B \ = \ A \sqcup B     \]
+\end{itemize}
+ 
+\end{center}    
+  \end{minipage}}
+    \end{column}}
+\end{columns}   
+  \end{frame}
+
+  \begin{frame}
+    \frametitle{The Exponentials: Which Way?}
+    \begin{columns}
+    \begin{column}{.45\textwidth}
+        \tcbox[title={Distributors}, colframe=green!50!black]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\linewidth}
+\begin{center}
+\begin{itemize}
+  \item Multisets are replaced by \emph{lists}: 
+      \[   \seqdots{\ty}{1}{k} \in \oc A   \]
+   \item The 2-monad ($ \mathsf{Sym}$) induced by 
+    \[\begin{tikzcd}[ampersand replacement=\&]
+	\Cat \&\& \Mcat
+	\arrow[""{name=0, anchor=center, inner sep=0}, curve={height=12pt}, tail reversed, no head, from=1-1, to=1-3]
+	\arrow[""{name=1, anchor=center, inner sep=0}, curve={height=-12pt}, from=1-1, to=1-3]
+	\arrow["\dashv"{anchor=center, rotate=-90}, draw=none, from=1, to=0]
+\end{tikzcd}\]
+   lifts to $ \Dist$.
+
+   [Fiore-Gambino-Hyland-Winskel]
+\end{itemize}
+\end{center}  
+ \end{minipage}}
+    \end{column}
+   
+   
+     \only<2->{
+\begin{column}{.45\textwidth}
+        \tcbox[title=Spans, colframe=red!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\begin{center}
+  \begin{itemize}
+  \item Multisets are replaced by \emph{lists}: 
+   \[   \seqdots{\ty}{1}{k} \in \oc A   \]
+   \item The 2-monad ($ \mathsf{Sym}$) induced by 
+  \[\begin{tikzcd}[ampersand replacement=\&]
+	\Cat \&\& \Mcat
+	\arrow[""{name=0, anchor=center, inner sep=0}, curve={height=12pt}, tail reversed, no head, from=1-1, to=1-3]
+	\arrow[""{name=1, anchor=center, inner sep=0}, curve={height=-12pt}, from=1-1, to=1-3]
+	\arrow["\dashv"{anchor=center, rotate=-90}, draw=none, from=1, to=0]
+\end{tikzcd}\]
+   lifts to $ \Span$.
+\end{itemize}
+\end{center}      
+  \end{minipage}}
+    \end{column}}
+\end{columns}   
+  \end{frame}
+
+  \begin{frame}[fragile]
+    \frametitle{Obstruction}
+    \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+      \item The \emph{Seely} equivalence
+      \[ \oc (A \with B) \cong \oc A \otimes \oc B   \qquad     \qquad    \mathsf{Sym} ( A \sqcup B   ) \simeq \mathsf{Sym} (A) \times \mathsf{Sym}(B)     \]
+      does not lift to $ \Span$.
+      \item Seely is crucial to get that $ \mathsf{Kl}(\mathsf{Sym}) $ is CC.
+      \item 2-cells are too \emph{strict}.
+     \[ \only<1>{\begin{tikzcd}[ampersand replacement=\&, column sep=1.5em,row sep=.5ex]
+\&\&
+R\arrow[dddd,->,"{\theta}"] 
+\arrow[lldd,->] 
+\arrow[rrdd,->] 
+\\
+\\
+A
+\&\&\&\& 
+B\,
+\\
+\\
+\&\&
+S\arrow[lluu,->] 
+\arrow[rruu,->] 
+\end{tikzcd} }       \qquad  
+\only<2->{
+\begin{tikzcd}[ampersand replacement=\&,column sep=1.5em,row sep=.5ex]
+\&\&
+R\arrow[dddd,->,""] 
+\arrow[lldd,->] 
+\arrow[rrdd,->] 
+\\
+\\
+A
+\& \&
+ \cong 
+ \qquad
+ \cong 
+\& \&
+B\,
+\\
+\\
+\&\&
+S\arrow[lluu,->] 
+\arrow[rruu,->] 
+\end{tikzcd}} \]
+    \end{itemize}
+  \end{frame}
+
+  \section{Homotopy Spans}
+
+  \begin{frame}[fragile]
+\frametitle{Towards Homotopy}
+
+\begin{center}
+
+\only<1>{
+  \[   F : A \to B \quad \mapsto  \quad   L_F : A \todi B  \qquad \begin{tikzcd}[ampersand replacement=\&]
+	\& A \& \\
+	B \&\& A
+	\arrow["F"', from=1-2, to=2-1]
+	\arrow[from=1-2, to=2-3]
+\end{tikzcd}         \]      
+}
+ 
+\only<2->{
+  \[ F : A \to B \qquad G : A \to B \qquad    \varphi : F \Rightarrow G       \]
+\begin{tikzcd}[ampersand replacement=\&, row sep=0pt,column sep=2.5em]
+A
+\arrow[rrr,span,"{L_F}"{near start},""{swap,name=sourceup}, bend left = 60]
+\arrow[rrr,span,"{\widetilde{L}_{\varphi}}"{near start},""{name=targetup},""{name=targetdown,swap}]
+\arrow[rrr,span,"{L_G}"{swap,near start},""{name=sourcedown}, bend right = 60]
+\&\&\&
+B\arrow[Rightarrow,swap,from=sourceup,to=targetup,shorten <=3pt, shorten >=3pt,"{inl}"{swap}]
+\arrow[Rightarrow,swap,from=sourcedown,to=targetdown,shorten <=3pt, shorten >=3pt,"{inr}"]
+\end{tikzcd}
+%L_F \Leftarrow \widetilde{L}_{\varphi} \Rightarrow L_G
+%\quad\quad
+%R_F \Leftarrow \widetilde{R}_{\varphi} \Rightarrow R_G
+\quad  \quad
+%\begin{equation}\label{equation/natural-transformation}
+%\begin{tikzcd}[row sep=.4em,column sep=3em]
+%A
+%\arrow[rrr,"{R_F}",""{swap,name=upsource}, bend left = 40]
+%\arrow[rrr,"{R_G}"{swap},""{name=downsource}, bend right = 40]
+%\arrow[rrr,""{name=uptarget},""{swap,name=downtarget}]
+%&&&
+%B
+%\arrow[double,-implies,swap,from=upsource,to=uptarget,"{\partial_0}"{swap}]
+%\arrow[double,-implies,swap,from=downsource,to=downtarget,"{\partial_1}"]
+%\end{tikzcd}
+%\end{equation}
+%\begin{equation}\label{equation/cospans}
+\begin{tikzcd}[ampersand replacement=\&,row sep=1em,column sep=1em]
+\&\&
+A\arrow[dd,"{inl}"]\arrow[rrdd,"F"]\arrow[lldd,"{id_A}"{swap}]
+\\
+\\
+A
+\&\&
+Cyl(A)\arrow[ll,"proj"{swap,near start}]\arrow[rr,"{\varphi}"]
+\&\&
+B
+\\
+\\
+\&\&
+A\arrow[uu,"{inr}"{swap}]\arrow[rruu,"G"{swap}]\arrow[lluu,"{id_A}"]
+\end{tikzcd}}
+\end{center} 
+\vspace{0.8cm}
+\only<3->{
+\[       Cyl(A)  \ = \  \mathbb{J} \times A \qquad     \begin{tikzcd}[ampersand replacement=\&]
+	0 \& 1
+	\arrow[from=1-1, to=1-2]
+\end{tikzcd}                               \]
+\[  \varphi : Cyl(A)  \to B \qquad (0,a) \mapsto F(a) \qquad (1,a) \mapsto G(a) \qquad 0 \to 1 \mapsto \varphi_a : F(a) \to G(a)                            \]
+}
+
+  \end{frame}
+
+
+
+   \begin{frame}[fragile]
+    \frametitle{Quillen Model Categories}
+
+\begin{columns}
+    \begin{column}{.45\textwidth}
+        \tcbox[title={Model Category on $ \Cat$}, colframe=green!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+
+\begin{itemize}
+  \item \emph{Weak equivalences} are
+   \[\begin{tikzcd}[ampersand replacement=\&]
+	A \& B
+	\arrow["{\sim}", from=1-1, to=1-2]
+\end{tikzcd}\]
+   \item \emph{Cofibrations} are ioo functors
+ \[\begin{tikzcd}[ampersand replacement=\&]
+	A \& B
+	\arrow[tail, from=1-1, to=1-2]
+\end{tikzcd}\]
+  \item \emph{Fibrations} are isofibrations
+  \[\begin{tikzcd}[ampersand replacement=\&]
+	A \& B
+	\arrow[two heads, from=1-1, to=1-2]
+\end{tikzcd}\]
+   \item Every $ A \in \Cat $ is (\emph{co})\emph{fibrant}.
+    \[       \begin{tikzcd}[ampersand replacement=\&, cramped]
+     0\arrow[r,>->] \& A \arrow[r,fibrant] \& 1
+\end{tikzcd}        \]
+\end{itemize}
+ \end{minipage}}
+    \end{column}
+    \only<2->{
+    \begin{column}{.45\textwidth}
+        \tcbox[title={Model Category on $ \Span (A,B) $}, colframe=red!70]%
+        {\begin{minipage}[t][.6\textheight][t]
+        {\dimexpr1\textwidth-1\fboxsep-1\fboxrule-3pt\relax}
+\footnotesize
+\begin{itemize}
+  \item Model structure induces by $ \Cat$:
+   \[ \]
+   \item Every span is \emph{cofibrant}:
+    \[ \begin{tikzcd}[ampersand replacement=\&, cramped]
+     0_{A,B}\arrow[r,>->] \& S 
+\end{tikzcd}   \] 
+   \item A span is \emph{fibrant} when 
+    \[   \begin{tikzcd}[ampersand replacement=\&, cramped]
+    S \arrow[r] \& A\times B
+\end{tikzcd}     \]                     
+    is an \emph{isofibration}.
+\end{itemize}   
+  \end{minipage}}
+    \end{column}}
+\end{columns}  
+
+  \end{frame}
+
+
+  \begin{frame}[fragile]
+    \frametitle{Isofibrations}
+
+\only<1>{
+    \[\begin{tikzcd}[ampersand replacement=\&]
+	B \&\&\& \\
+	A \&\& Fb \& a
+	\arrow["F"', from=1-1, to=2-1]
+	\arrow["\alpha"', from=2-3, to=2-4]
+\end{tikzcd}\]}
+
+\only<2->{ 
+\[\begin{tikzcd}[ampersand replacement=\&]
+	B \&\& b \&\& {b'} \\
+	A \&\& Fb \&\& {a =F(b')}
+	\arrow["F"', from=1-1, to=2-1]
+	\arrow["\beta", dashed, from=1-3, to=1-5]
+	\arrow[dotted, no head, from=1-3, to=2-3]
+	\arrow[dotted, no head, from=1-5, to=2-5]
+	\arrow["{\alpha = F(\beta)}"', from=2-3, to=2-5]
+\end{tikzcd}\]
+}
+
+
+\only<3->{ 
+    \begin{tcolorbox}[title={Factorization System}]
+      In a Quillen model category, every $f:A\to B$ can be factored
+as 
+    \[\begin{tikzcd}[ampersand replacement=\&, cramped]
+    f \, : \, A\arrow[r,acycof] \& A' \arrow[r,fibrant] \&B
+\end{tikzcd}\]
+and as
+\[\begin{tikzcd}[ampersand replacement=\&, cramped]
+    f \, : \, A\arrow[r,cof] \& B' \arrow[r,acyfib] \& B
+\end{tikzcd}\]
+    \end{tcolorbox}}
+
+
+
+  \end{frame}
+
+  \begin{frame}
+    \frametitle{Homotopy Span Model [Melliès, 2020]}
+
+    Melliès worked in $ \mathrm{HoSpan}$.  \pause
+
+\begin{tcolorbox}[title={Localizing Spans}]
+    \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+      \item $ \mathrm{HoSpan}(A,B) = \Span (A,B)[W^{-1}] $.
+       \[    S \twoheadrightarrow A \times B   \qquad       \qquad \theta \sim_h \theta'                \]
+      \item Horizontal composition is coherent with localization.
+      \item Horizontal identity has to be replaced: 
+    \[\begin{tikzcd}[ampersand replacement=\&]
+	A \& {A \times A}
+	\arrow[from=1-1, to=1-2]
+\end{tikzcd}  \quad \text{  is \emph{not} an isofibration.}  \]
+    \end{itemize}
+\end{tcolorbox}
+
+
+  \end{frame}
+
+  
+
+  \section{Separately Fibrant Spans}
+
+  \begin{frame}[fragile]
+    \frametitle{Our Contribution I: Separately Fibrant Spans}
+
+    \begin{tcolorbox}[title={Refining the Model}]
+      \[\begin{tikzcd}[ampersand replacement=\&]
+	\& S \& \\
+	A \&\& B
+	\arrow[two heads, from=1-2, to=2-1]
+	\arrow[two heads, from=1-2, to=2-3]
+\end{tikzcd} \]
+\begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+  \item Separately fibrant spans \emph{compose} (preserved by pullback). 
+      \item Weaker notion: the identity span \emph{is} separately fibrant.
+\item \emph{Polycategorical} flavour: 
+ \[     \begin{prooftree}
+     \hypo{ \pi }\ellipsis{}{  \vdash_{\mathsf{LL}} A_1,\dots, A_n    }
+ \end{prooftree}           \qquad   \rightsquigarrow \qquad       \begin{tikzcd}[ampersand replacement=\&]
+	\& {\sem{}{\pi}} \& \\
+	{\sem{}{A_1}} \& \cdots \& {\sem{}{A_n}}
+	\arrow[from=1-2, to=2-1]
+	\arrow[from=1-2, to=2-3]
+\end{tikzcd}              \]
+ \end{itemize}
+    \end{tcolorbox}
+
+    
+
+
+
+
+
+  \end{frame}
+
+
+  \begin{frame}[fragile]
+    \frametitle{Our Contribution II: An Explicit Presentation}
+      \begin{itemize}            
+\item Separately fibrant \emph{replacement}: 
+\begin{center}
+\begin{tikzcd}[column sep=1.5em,row sep=.5ex]
+&&
+R\arrow[dddd,>->,"{\theta}","\sim"{swap}] 
+\arrow[lldd,->>] 
+\arrow[rrdd,->>] 
+\\
+\\
+A
+&&&& 
+B\,.
+\\
+\\
+&&
+S\arrow[lluu,->>] 
+\arrow[rruu,->>] 
+\end{tikzcd}
+\end{center}
+ \item
+ \begin{tcolorbox}[title={Canonical Replacements}]
+   \[     f :  B \to A \quad   \leadsto  \quad   \mathsf{iso}(f) : \mathsf{iso}(B) \twoheadrightarrow A                    \]
+   $ \mathsf{Iso}(B) $ is the \emph{completion} of $  B$ by isomorphsims in $A $: 
+ \[  p \in B      \qquad    \alpha : \ty \to f(p)  \qquad    \qquad \begin{tikzcd}[ampersand replacement=\&]
+	a \& {a'} \\
+	{f(p)} \& {f(p')}
+	\arrow["\gamma", from=1-1, to=1-2]
+	\arrow[from=1-1, to=2-1]
+	\arrow[from=1-2, to=2-2]
+	\arrow["{f(\beta)}"', from=2-1, to=2-2]
+\end{tikzcd} \]
+ \end{tcolorbox}
+    \end{itemize}
+  \end{frame}
+
+
+  \begin{frame}
+    \frametitle{Separately Fibrant Spans for MALL}
+    \begin{itemize}
+      \item     \[  \one = 1 \qquad A \otimes B \ = \ A \parr B  \ = \ A \times B \qquad A \oplus B \  =  \ A \with B \ =  \   A \sqcup B                \]
+\item      \vspace{0.5cm}
+ \begin{tcolorbox}[title={$ \parr$-introudction (cotensor)}]
+      \[    \begin{prooftree}
+       \hypo{    \vdash \Gamma , A , B    }
+       \infer1{ \vdash   \Gamma, A \parr B  }
+    \end{prooftree} \qquad \qquad
+    \begin{tikzcd}[ampersand replacement=\&]
+	\& \pi \&\&\& \pi \& {\mathsf{iso}(\pi)} \\
+	\Gamma \& A \& B \&\& {A\times B}
+	\arrow[two heads, from=1-2, to=2-1]
+	\arrow[two heads, from=1-2, to=2-2]
+	\arrow[two heads, from=1-2, to=2-3]
+	\arrow[tail, from=1-5, to=1-6]
+	\arrow[from=1-5, to=2-5]
+	\arrow[two heads, from=1-6, to=2-5]
+\end{tikzcd}
+    \]
+    \end{tcolorbox}
+    \end{itemize}
+   
+  \end{frame}
+
+  \begin{frame}
+    \frametitle{The Exponentials}
+    \[    \oc A  \ = \  \wn A \ = \ \mathsf{Sym}(A)   \]
+
+    \vspace{0.5cm}
+
+   \only<1>{  \begin{tcolorbox}[title={Promotion?}]
+      \[   \begin{prooftree}
+        \hypo{ \wn A_1,\dots , \wn A_n, A  }
+        \infer1{ \wn A_1,\dots , \wn A_n, \oc A                    }
+    \end{prooftree}      \qquad  \qquad \begin{tikzcd}[ampersand replacement=\&]
+	\& \pi \& \\
+	{\mathsf{Sym}(A_1)} \& {\mathsf{Sym}(A_n)} \& A
+	\arrow[two heads, from=1-2, to=2-1]
+	\arrow[two heads, from=1-2, to=2-2]
+	\arrow[two heads, from=1-2, to=2-3]
+\end{tikzcd}    \]
+    \end{tcolorbox}}
+
+      \only<2->{  \begin{tcolorbox}[title={Promotion?}]
+      \[   \begin{tikzcd}[ampersand replacement=\&]
+	\& \pi \& \\
+	{\mathsf{Sym}(A_1)} \& {\mathsf{Sym}(A_n)} \& A
+	\arrow[two heads, from=1-2, to=2-1]
+	\arrow[two heads, from=1-2, to=2-2]
+	\arrow[two heads, from=1-2, to=2-3]
+\end{tikzcd} \qquad \qquad 
+\begin{tikzcd}[ampersand replacement=\&]
+	{\mathsf{sym}(\pi)} \&\& {\mathsf{sym}(A)} \\
+	{\mathsf{sym}(\pi)} \&\& {\mathsf{sym}(A_i)}
+	\arrow["{\mathsf{sym}(f)}", two heads, from=1-1, to=1-3]
+	\arrow["{f_i^{\#}}", from=2-1, to=2-3]
+\end{tikzcd}
+\]
+$f_i^{\#} $ \emph{not} an isofibration!
+     \end{tcolorbox}}
+
+
+  \end{frame}
+
+  \begin{frame}
+    \frametitle{Shuffle Permutations}
+
+    \begin{tcolorbox}
+      a $(k_1,\dotsc,k_n)$-\emph{shuffle}~$\sigma$ is a bijective function
+\begin{center}
+\begin{tikzcd}[ampersand replacement=\&, column sep = 1.5em]
+k_1+\dots+k_n \arrow[rr,"\sigma"] \&\&  k
+\end{tikzcd}
+\end{center}
+such that each restriction
+\begin{center}
+\begin{tikzcd}[ampersand replacement=\&, column sep = 1.5em]
+k_i\arrow[rr,"{\mathbf{inj}_i}"] \&\& k_1+\dots+k_n \arrow[rr,"\sigma"] \&\&  k
+\end{tikzcd}
+\end{center}
+%$$
+%\mathbf{inj}_i : k_i \to k_1+\dots+k_n \to k
+%$$
+is a monotonic ($ k = \{ 1,\dots, k \} $).
+    \end{tcolorbox}
+\pause
+    \begin{tcolorbox}
+      A \emph{shuffle isomorphism} 
+in $ \mathsf{Sym}(A) $
+is defined as a morphism
+\begin{center}
+\begin{tikzcd}[ampersand replacement=\&, column sep = 1.5em]
+    \sigma
+\quad : \quad 
+\seqdots{\ty^1}{1}{k_1} \,,\, \cdots \,,\, \seqdots{\ty^n}{1}{k_n}
+\arrow[rr]
+\&\&
+%\whynotword{b_1\,\dots\,b_{n_1}
+ \seq{ \ty^1_1,\dots, \ty^n_{k_n} }
+\end{tikzcd}
+\end{center}
+%symmetric monoidal category~$\Sym\,\Acategory$
+%which may be equivalently seen as the symmetric operad
+%freely generated by a small category~$\Acategory$.
+%%
+%In that operadic account, the objects (or colors) of the operad~$\Sym\,\Acategory$
+%are the finite words of objects of the small category~$\Acategory$
+%%
+where $ \sigma$ s a $(k_1,\dotsc,k_n)$-shuffle.
+    \end{tcolorbox}
+
+
+  \end{frame}
+
+  \begin{frame}
+    \frametitle{An Example}
+\[       k_1 = \{ 1,2 \} \qquad  k_2 = \{ 1 \}  \qquad k_2 = \{1,2\}      \qquad  k_1 + k_2 + k_2 = \{1,2,3,4,5 \}  \]
+    \[\begin{tikzcd}[ampersand replacement=\&]
+	1 \&\& 1 \\
+	2 \&\& 2 \\
+	3 \&\& 3 \\
+	\\
+	4 \&\& 4 \\
+	5 \&\& 5
+	\arrow[from=1-1, to=2-3]
+	\arrow[from=2-1, to=1-3]
+	\arrow[from=3-1, to=5-3]
+	\arrow[from=5-1, to=6-3]
+	\arrow[from=6-1, to=3-3]
+\end{tikzcd}
+\qquad \qquad \qquad \only<2->{
+\begin{tikzcd}[ampersand replacement=\&]
+	1 \&\& 1 \\
+	2 \&\& 2 \\
+	3 \&\& 3 \\
+	\\
+	4 \&\& 4 \\
+	5 \&\& 5
+	\arrow[from=1-1, to=1-3]
+	\arrow[from=2-1, to=6-3]
+	\arrow[from=3-1, to=5-3]
+	\arrow[from=5-1, to=2-3]
+	\arrow[from=6-1, to=3-3]
+\end{tikzcd}}\]
+
+
+
+  \end{frame}
+
+
+  \begin{frame}
+    \frametitle{Shuffle Factorization Theorem}
+
+
+\begin{theorem}
+Every $f: x_1,\cdots,x_n\to y$ 
+in $\mathsf{Sym}(A)$
+factors uniquely as $f=\sigma\circ (h_1,\cdots,h_n)$
+where $\sigma:y_1,\cdots,y_n\to y$ is a shuffle isomorphism 
+and each $h_k:x_k\to y_k$ is a unary morphism.
+\end{theorem}
+
+\vspace{1cm}
+\pause
+Symmetrically, we have the notion of \emph{deshuffle isomorphism} in $ \mathsf{Sym}(A)$:
+\begin{center}
+\begin{tikzcd}[ampersand replacement=\&, column sep = 1.5em]
+    \sigma
+\quad : \quad 
+ \seq{ \ty^1_1,\dots, \ty^n_{k_n} }
+\arrow[rr]
+\&\&
+%\whynotword{b_1\,\dots\,b_{n_1}
+ \seqdots{\ty^1}{1}{k_1} \,,\, \cdots \,,\, \seqdots{\ty^n}{1}{k_n}
+
+\end{tikzcd}
+\end{center}
+  \end{frame}
+
+  \begin{frame}
+    \frametitle{Shuffling the Exponentials}
+We set $  \mathsf{Sym}(\Gamma) = \mathsf{Sym}(A_1) \times \cdots \times \mathsf{Sym}(A_n)  $.
+\vspace{0.3cm}
+    \begin{tcolorbox}[title={Shuffle Category}]
+      Given $ f_i : \pi \to \mathsf{Sym}(A_i) $, we define $ \mathsf{Shuffle}(f_1,\dots, f_n) $: 
+    \[ \vec{p} = \seqdots{p}{1}{k}  \in \mathsf{Sym}(\pi) \qquad  \sigma  : \ty \ \longrightarrow \  f^{\#}_1(\vec{p}) \otimes \cdots \otimes f^{\#}_n(\vec{p})                               
+                   \] 
+\[\begin{tikzcd}[ampersand replacement=\&]
+	{\mathsf{Sym}(\pi)} \& {\mathsf{Shuffle}(f_1,\dots,f_n)} \\
+	\& {\mathsf{Sym}(A_i)}
+	\arrow[tail,"\sim", from=1-1, to=1-2]
+	\arrow["{f_i^{\#}}"', from=1-1, to=2-2]
+	\arrow[two heads, from=1-2, to=2-2]
+\end{tikzcd}\]    \end{tcolorbox}
+
+  \end{frame}
+
+
+\begin{frame}
+  \frametitle{Perspectives I: Towards a Span Approximation Semantics}
+  \begin{itemize}
+    \item Study resource approximation of programs in this context~[cfr. O.,2021]:
+    \[ \Gamma \vdash M : A \qquad  \qquad         \begin{tikzcd}[ampersand replacement=\&]
+	\&    (\gamma \vdash p : \ty) \in \sem{}{M} \& \\
+	\gamma \in \sem{}{\Gamma} \&\& a \in \sem{}{A}
+	\arrow[two heads, from=1-2, to=2-1]
+	\arrow[two heads, from=1-2, to=2-3]
+\end{tikzcd}                                \]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Perspectives II}
+
+  \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+    \item Studying different 2-monads: cartesian, affine, relevant ...
+    \item Each of these give a different notion of resource approximation~[O.2021].
+  \end{itemize}
+
+    \vspace{0.5cm}
+
+
+  Formal relationship with alternatives:
+
+  \vspace{0.5cm}
+
+  \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
+    \item Tridimensional approach~[Hoffnung, 2013].
+    \item Thin Spans~[Clairambault-Forrest, 2023].
+    \item Infinity span model~[Mimram-Harington, 2025].
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+\centering
+\huge{Thank You!}
+\end{frame}
+
+\end{document}
