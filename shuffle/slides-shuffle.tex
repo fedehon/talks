@@ -271,7 +271,7 @@
 \begin{center}
 \begin{tcolorbox}
 \textbf{Resource approximation} 
-\[  A \Rightarrow B \ =   \ \oc A \multimap B \ = \  \mathsf{Multi}_f(A) \times B \]     
+\[  A \Rightarrow B \ =   \ \oc A \multimap B \ = \  {\mathsf{Multi}_f(A) \times B} \]     
 \[         ([\ty_1,\dots, \ty_k],b) \in \sem{}{\vdash M : A \Rightarrow B}  \]
 \end{tcolorbox}
 \end{center}    
@@ -419,7 +419,7 @@ S\arrow[lluu,->]
     \frametitle{Obstruction}
     \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
       \item The \emph{Seely} equivalence
-      \[ \oc (A \with B) \cong \oc A \otimes \oc B   \qquad     \qquad    \mathsf{Sym} ( A \sqcup B   ) \simeq \mathsf{Sym} (A) \times \mathsf{Sym}(B)     \]
+      \[ \oc (A \with B) \simeq \oc A \otimes \oc B   \qquad     \qquad    \mathsf{Sym} ( A \sqcup B   ) \simeq \mathsf{Sym} (A) \times \mathsf{Sym}(B)     \]
       does not lift to $ \Span$.
       \item Seely is crucial to get that $ \mathsf{Kl}(\mathsf{Sym}) $ is CC.
       \item 2-cells are too \emph{strict}.
@@ -529,7 +529,7 @@ A\arrow[uu,"{inr}"{swap}]\arrow[rruu,"G"{swap}]\arrow[lluu,"{id_A}"]
 	0 \& 1
 	\arrow[from=1-1, to=1-2]
 \end{tikzcd}                               \]
-\[  \varphi : Cyl(A)  \to B \qquad (0,a) \mapsto F(a) \qquad (1,a) \mapsto G(a) \qquad 0 \to 1 \mapsto \varphi_a : F(a) \to G(a)                            \]
+\[  \varphi : Cyl(A)  \to B \qquad (0,a) \mapsto F(a) \qquad (1,a) \mapsto G(a)                             \]
 }
 
   \end{frame}
@@ -739,7 +739,7 @@ S\arrow[lluu,->>]
     \begin{itemize}
       \item     \[  \one = 1 \qquad A \otimes B \ = \ A \parr B  \ = \ A \times B \qquad A \oplus B \  =  \ A \with B \ =  \   A \sqcup B                \]
 \item      \vspace{0.5cm}
- \begin{tcolorbox}[title={$ \parr$-introudction (cotensor)}]
+ \begin{tcolorbox}[title={$ \parr$-introduction (cotensor)}]
       \[    \begin{prooftree}
        \hypo{    \vdash \Gamma , A , B    }
        \infer1{ \vdash   \Gamma, A \parr B  }
@@ -834,7 +834,7 @@ is defined as a morphism
 \arrow[rr]
 \&\&
 %\whynotword{b_1\,\dots\,b_{n_1}
- \seq{ \ty^1_1,\dots, \ty^n_{k_n} }
+ \seq{ b_1,\dots, b_{k_1 + \cdots + k_n} }
 \end{tikzcd}
 \end{center}
 %symmetric monoidal category~$\Sym\,\Acategory$
@@ -905,7 +905,7 @@ Symmetrically, we have the notion of \emph{deshuffle isomorphism} in $ \mathsf{S
 \begin{tikzcd}[ampersand replacement=\&, column sep = 1.5em]
     \sigma
 \quad : \quad 
- \seq{ \ty^1_1,\dots, \ty^n_{k_n} }
+ \seq{ b_1,\dots, b_{k_1  + \cdots + k_n} }
 \arrow[rr]
 \&\&
 %\whynotword{b_1\,\dots\,b_{n_1}
@@ -917,12 +917,14 @@ Symmetrically, we have the notion of \emph{deshuffle isomorphism} in $ \mathsf{S
 
   \begin{frame}
     \frametitle{Shuffling the Exponentials}
-We set $  \mathsf{Sym}(\Gamma) = \mathsf{Sym}(A_1) \times \cdots \times \mathsf{Sym}(A_n)  $.
+We set $  \mathsf{Sym}(\Gamma) = \mathsf{Sym}(A_1) \times \cdots \times \mathsf{Sym}(A_n)  $ and $  \mathbf{f}  = f_1^{\#},\dots, f_n^{\#}$.
 \vspace{0.3cm}
     \begin{tcolorbox}[title={Shuffle Category}]
       Given $ f_i : \pi \to \mathsf{Sym}(A_i) $, we define $ \mathsf{Shuffle}(f_1,\dots, f_n) $: 
-    \[ \vec{p} = \seqdots{p}{1}{k}  \in \mathsf{Sym}(\pi) \qquad  \sigma  : \ty \ \longrightarrow \  f^{\#}_1(\vec{p}) \otimes \cdots \otimes f^{\#}_n(\vec{p})                               
-                   \] 
+    \[  \seqdots{p}{1}{k}  \in \mathsf{Sym}(\pi) \qquad \qquad \begin{tikzcd}[ampersand replacement=\&]
+	\sigma : \ty \& \mathbf{f} (p_1) \otimes \cdots \otimes \mathbf{f}(p_k)   
+	\arrow["{\text{deshu}}", from=1-1, to=1-2]
+\end{tikzcd}                                              \] 
 \[\begin{tikzcd}[ampersand replacement=\&]
 	{\mathsf{Sym}(\pi)} \& {\mathsf{Shuffle}(f_1,\dots,f_n)} \\
 	\& {\mathsf{Sym}(A_i)}
@@ -965,7 +967,7 @@ We set $  \mathsf{Sym}(\Gamma) = \mathsf{Sym}(A_1) \times \cdots \times \mathsf{
   \begin{itemize}[leftmargin=1cm ,parsep=0.1cm,itemsep=0cm,topsep=0cm, label=\textbullet, font=\LARGE \color{blue}]
     \item Tridimensional approach~[Hoffnung, 2013].
     \item Thin Spans~[Clairambault-Forrest, 2023].
-    \item Infinity span model~[Mimram-Harington, 2025].
+    \item Infinity span model~[Harington-Mimram, 2025].
   \end{itemize}
 \end{frame}
 
